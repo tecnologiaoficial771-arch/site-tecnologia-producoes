@@ -15,6 +15,7 @@
     const IS_EMBEDDED = window.self !== window.top;
     let isGoogleAuthenticated = false;
     let interactiveLoginPending = false;
+    let adminLoginOpen = false;
     // Publicações existem somente no Firestore. IDs excluídos ficam ocultos nesta sessão
     // para que snapshots locais atrasados não as mostrem novamente após a confirmação.
     let allNews = [];
