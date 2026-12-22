@@ -1,5 +1,5 @@
   <!-- CABEÇALHO PRINCIPAL -->
-  <header hidden class="sticky top-0 z-40 bg-white/95 dark:bg-[#0b1120]/95 backdrop-blur border-b border-slate-200 dark:border-slate-800">
+  <header class="sticky top-0 z-40 bg-white/95 dark:bg-[#0b1120]/95 backdrop-blur border-b border-slate-200 dark:border-slate-800">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 py-3 flex items-center justify-between gap-3">
       <!-- Marca / Logo -->
       <a
@@ -30,6 +30,7 @@
         <a href="#sobre" class="px-3 py-2 rounded-lg text-sm font-semibold hover:bg-slate-200 dark:hover:bg-slate-800 transition">Sobre</a>
         <a href="#novidades" class="px-3 py-2 rounded-lg text-sm font-semibold hover:bg-slate-200 dark:hover:bg-slate-800 transition">Publicações</a>
         <a href="#contatos" class="px-3 py-2 rounded-lg text-sm font-semibold hover:bg-slate-200 dark:hover:bg-slate-800 transition">Contatos</a>
+        <button id="btn-open-admin-login-desktop" type="button" class="px-3 py-2 rounded-lg text-sm font-semibold hover:bg-slate-200 dark:hover:bg-slate-800 transition">Entrar como administrador</button>
         <a id="nav-favorites-desktop" hidden href="#area-visitante" class="px-3 py-2 rounded-lg text-sm font-semibold hover:bg-slate-200 dark:hover:bg-slate-800 transition">Favoritos</a>
         <a id="nav-admin-desktop" hidden href="#painel-admin" class="px-3 py-2 rounded-lg text-sm font-semibold text-cyan-800 dark:text-cyan-300 bg-cyan-100 dark:bg-cyan-950/60 hover:bg-cyan-200 dark:hover:bg-cyan-900/70 transition">Admin</a>
       </nav>
@@ -80,6 +81,7 @@
         <li><a href="#sobre" class="mobile-nav-link block w-full p-3 rounded-xl font-semibold hover:bg-slate-100 dark:hover:bg-slate-800">Sobre Nós e Serviços</a></li>
         <li><a href="#novidades" class="mobile-nav-link block w-full p-3 rounded-xl font-semibold hover:bg-slate-100 dark:hover:bg-slate-800">Publicações</a></li>
         <li><a href="#contatos" class="mobile-nav-link block w-full p-3 rounded-xl font-semibold hover:bg-slate-100 dark:hover:bg-slate-800">Contatos e Redes Sociais</a></li>
+        <li><button id="btn-open-admin-login-mobile" type="button" class="mobile-nav-link block w-full p-3 rounded-xl text-left font-semibold hover:bg-slate-100 dark:hover:bg-slate-800">Entrar como administrador</button></li>
         <li><a id="nav-favorites-mobile" hidden href="#area-visitante" class="mobile-nav-link block w-full p-3 rounded-xl font-semibold hover:bg-slate-100 dark:hover:bg-slate-800">Favoritos</a></li>
         <li><a id="nav-admin-mobile" hidden href="#painel-admin" class="mobile-nav-link block w-full p-3 rounded-xl font-semibold text-cyan-800 dark:text-cyan-300 bg-cyan-50 dark:bg-cyan-950/60">Painel Administrativo</a></li>
       </ul>
@@ -87,7 +89,7 @@
   </header>
 
   <!-- CONTEÚDO PRINCIPAL -->
-  <main hidden id="conteudo-principal" class="flex-1 w-full">
+  <main id="conteudo-principal" class="flex-1 w-full">
 
     <!-- 1. HERO / APRESENTAÇÃO -->
     <section id="inicio" aria-labelledby="hero-titulo" class="py-12 sm:py-20 px-4 sm:px-6 border-b border-slate-200 dark:border-slate-800/80">

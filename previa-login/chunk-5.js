@@ -2,8 +2,8 @@
     function subscribeToData(user) {
       clearDataSubscriptions();
       const generation = ++dataSubscriptionGeneration;
-      // Fail closed: load nothing until Google is confirmed; clear publications again on logout.
-      if (!db || !isGoogleAuthenticated) {
+      // Site content is public; only the administrator's favorites need authentication.
+      if (!db) {
         allNews = [];
         newsLoadState = "loading";
         renderNews();
@@ -11,7 +11,7 @@
         return;
       }
 
-      // Configurações do site e publicações só são carregadas após login Google.
+      // Configurações públicas e publicações são lidas sem exigir login Google.
       const configRef = doc(db, "artifacts", appId, "public", "data", "config", "site");
       unsubConfig = onSnapshot(configRef, (snap) => {
         if (generation === dataSubscriptionGeneration && snap.exists()) {
