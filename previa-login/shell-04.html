@@ -1,0 +1,81 @@
+
+            <summary class="cursor-pointer rounded-lg p-3 font-bold text-cyan-900 dark:text-cyan-200 focus-visible:outline">Controles de gestão</summary>
+            <div id="admin-controls" class="space-y-8 pt-4">
+            <div class="flex items-center justify-between gap-3 pb-4 border-b border-slate-200 dark:border-slate-800">
+              <p class="text-sm font-bold text-emerald-700 dark:text-emerald-400">
+                ✅ Modo Administrador ativo
+              </p>
+              <button
+                id="btn-admin-logout"
+                type="button"
+                class="px-4 py-2 rounded-xl bg-slate-200 dark:bg-slate-800 hover:bg-slate-300 dark:hover:bg-slate-700 text-sm font-bold"
+              >
+                Sair do Admin
+              </button>
+            </div>
+
+            <!-- Editar informações principais -->
+            <form id="admin-site-config-form" class="space-y-4">
+              <h3 class="text-lg font-bold text-slate-900 dark:text-white">Editar Informações do Site</h3>
+              <div>
+                <label for="cfg-titulo" class="block text-sm font-bold mb-1.5">Título Principal</label>
+                <input id="cfg-titulo" type="text" required maxlength="120" class="w-full p-3 rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-300 dark:border-slate-700" />
+              </div>
+              <div>
+                <label for="cfg-descricao" class="block text-sm font-bold mb-1.5">Descrição / Missão</label>
+                <textarea id="cfg-descricao" rows="3" required maxlength="2000" class="w-full p-3 rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-300 dark:border-slate-700"></textarea>
+              </div>
+              <div>
+                <label for="cfg-horario" class="block text-sm font-bold mb-1.5">Horário de Atendimento</label>
+                <input id="cfg-horario" type="text" required maxlength="300" class="w-full p-3 rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-300 dark:border-slate-700" />
+              </div>
+              <div>
+                <label for="cfg-status" class="block text-sm font-bold mb-1.5">Aviso de Status no Topo</label>
+                <input id="cfg-status" type="text" required maxlength="200" class="w-full p-3 rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-300 dark:border-slate-700" />
+              </div>
+              <button type="submit" class="px-6 py-3 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-bold text-sm">
+                Salvar Informações do Site
+              </button>
+            </form>
+
+            <!-- Gerenciar vários contatos públicos -->
+            <form id="admin-contacts-form" class="space-y-4 pt-6 border-t border-slate-200 dark:border-slate-800">
+              <h3 class="text-lg font-bold text-slate-900 dark:text-white">Gerenciar Contatos e Redes Sociais</h3>
+              <p class="text-sm text-slate-700 dark:text-slate-300">Cada linha adiciona um item público. Use Rede | link HTTPS, Rótulo | telefone com DDI, e um endereço de e-mail por linha. Linhas vazias são ignoradas.</p>
+              <div>
+                <label for="cfg-social-links" class="block text-sm font-bold mb-1.5">Redes sociais e links</label>
+                <textarea id="cfg-social-links" rows="5" maxlength="6000" aria-describedby="cfg-social-links-help" class="w-full p-3 rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-300 dark:border-slate-700"></textarea>
+                <p id="cfg-social-links-help" class="mt-1 text-sm text-slate-600 dark:text-slate-400">Use uma rede por linha no formato nome da rede | link iniciado por https://.</p>
+              </div>
+              <div>
+                <label for="cfg-phone-numbers" class="block text-sm font-bold mb-1.5">Números de telefone</label>
+                <textarea id="cfg-phone-numbers" rows="4" maxlength="3000" aria-describedby="cfg-phone-numbers-help" class="w-full p-3 rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-300 dark:border-slate-700"></textarea>
+                <p id="cfg-phone-numbers-help" class="mt-1 text-sm text-slate-600 dark:text-slate-400">Use uma linha por número no formato rótulo | +código do país e número.</p>
+              </div>
+              <div>
+                <label for="cfg-email-addresses" class="block text-sm font-bold mb-1.5">Endereços de e-mail</label>
+                <textarea id="cfg-email-addresses" rows="4" maxlength="6000" aria-describedby="cfg-email-addresses-help" class="w-full p-3 rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-300 dark:border-slate-700"></textarea>
+                <p id="cfg-email-addresses-help" class="mt-1 text-sm text-slate-600 dark:text-slate-400">Informe um endereço por linha; não serão enviados e-mails automaticamente.</p>
+              </div>
+              <div>
+                <label for="cfg-managed-links" class="block text-sm font-bold mb-1.5">Sala de recepção e grupos</label>
+                <textarea id="cfg-managed-links" rows="5" maxlength="6000" aria-describedby="cfg-managed-links-help" class="w-full p-3 rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-300 dark:border-slate-700"></textarea>
+                <p id="cfg-managed-links-help" class="mt-1 text-sm text-slate-600 dark:text-slate-400">Um link por linha: título | endereço HTTPS. Convites de grupos devem usar chat.whatsapp.com ou t.me/telegram.me. Não inclua links que não foram fornecidos e autorizados.</p>
+              </div>
+              <button type="submit" class="px-6 py-3 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-bold text-sm">Salvar Contatos e Redes Sociais</button>
+            </form>
+
+            <!-- Criar ou editar publicação de conteúdo próprio -->
+            <form id="admin-news-form" class="space-y-4 pt-6 border-t border-slate-200 dark:border-slate-800">
+              <h3 id="news-form-heading" class="text-lg font-bold text-slate-900 dark:text-white">Criar uma publicação</h3>
+              <input id="news-edit-id" type="hidden" value="" />
+              <div>
+                <label for="news-title-input" class="block text-sm font-bold mb-1.5">Título da publicação</label>
+                <input id="news-title-input" type="text" required maxlength="160" placeholder="Título do conteúdo" class="w-full p-3 rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-300 dark:border-slate-700" />
+              </div>
+              <div>
+                <label for="news-body-input" class="block text-sm font-bold mb-1.5">Conteúdo da publicação</label>
+                <textarea id="news-body-input" rows="4" maxlength="10000" placeholder="Escreva o conteúdo próprio que deseja publicar." class="w-full p-3 rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-300 dark:border-slate-700"></textarea>
+              </div>
+              <div>
+                <label for="news-whatsapp-group-link" class="block text-sm font-bold mb-1.5">Link do grupo do WhatsApp (opcional)</label>
