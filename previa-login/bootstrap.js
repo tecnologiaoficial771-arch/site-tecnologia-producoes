@@ -21,7 +21,7 @@ try {
     });
   }
 } catch (error) {
-  console.error("Falha ao preparar a prévia:", error);
+  console.error("Falha ao preparar o site:", error);
   const status = document.getElementById("site-access-status");
-  if (status) status.textContent = "Não foi possível carregar esta prévia. O conteúdo permanece fechado; tente novamente mais tarde.";
+  if (status) status.textContent = "Não foi possível carregar o site. O conteúdo permanece fechado; tente novamente mais tarde.";
 }
