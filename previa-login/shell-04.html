@@ -1,7 +1,9 @@
 
             <summary class="cursor-pointer rounded-lg p-3 font-bold text-cyan-900 dark:text-cyan-200 focus-visible:outline">Controles de gestão</summary>
             <div id="admin-controls" class="space-y-8 pt-4">
-            <div class="flex items-center justify-between gap-3 pb-4 border-b border-slate-200 dark:border-slate-800">
+            <details class="rounded-xl border border-slate-200 dark:border-slate-700 p-4">
+              <summary class="cursor-pointer rounded-lg p-3 font-bold text-cyan-900 dark:text-cyan-200 focus-visible:outline">Sessão administrativa</summary>
+              <div class="flex items-center justify-between gap-3 pb-4 border-b border-slate-200 dark:border-slate-800 pt-4">
               <p class="text-sm font-bold text-emerald-700 dark:text-emerald-400">
                 ✅ Modo Administrador ativo
               </p>
@@ -12,9 +14,12 @@
               >
                 Sair do Admin
               </button>
-            </div>
+              </div>
+            </details>
 
             <!-- Editar informações principais -->
+            <details class="rounded-xl border border-slate-200 dark:border-slate-700 p-4">
+              <summary class="cursor-pointer rounded-lg p-3 font-bold text-cyan-900 dark:text-cyan-200 focus-visible:outline">Informações do site</summary>
             <form id="admin-site-config-form" class="space-y-4">
               <h3 class="text-lg font-bold text-slate-900 dark:text-white">Editar Informações do Site</h3>
               <div>
@@ -37,8 +42,11 @@
                 Salvar Informações do Site
               </button>
             </form>
+            </details>
 
             <!-- Gerenciar vários contatos públicos -->
+            <details class="rounded-xl border border-slate-200 dark:border-slate-700 p-4">
+              <summary class="cursor-pointer rounded-lg p-3 font-bold text-cyan-900 dark:text-cyan-200 focus-visible:outline">Contatos e redes sociais</summary>
             <form id="admin-contacts-form" class="space-y-4 pt-6 border-t border-slate-200 dark:border-slate-800">
               <h3 class="text-lg font-bold text-slate-900 dark:text-white">Gerenciar Contatos e Redes Sociais</h3>
               <p class="text-sm text-slate-700 dark:text-slate-300">Cada linha adiciona um item público. Use Rede | link HTTPS, Rótulo | telefone com DDI, e um endereço de e-mail por linha. Linhas vazias são ignoradas.</p>
@@ -57,15 +65,21 @@
                 <textarea id="cfg-email-addresses" rows="4" maxlength="6000" aria-describedby="cfg-email-addresses-help" class="w-full p-3 rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-300 dark:border-slate-700"></textarea>
                 <p id="cfg-email-addresses-help" class="mt-1 text-sm text-slate-600 dark:text-slate-400">Informe um endereço por linha; não serão enviados e-mails automaticamente.</p>
               </div>
-              <div>
-                <label for="cfg-managed-links" class="block text-sm font-bold mb-1.5">Sala de recepção e grupos</label>
+              <details class="rounded-xl border border-cyan-300 dark:border-cyan-800 p-4">
+                <summary class="cursor-pointer rounded-lg p-3 font-bold text-cyan-900 dark:text-cyan-200 focus-visible:outline">Extra — Sala de recepção e grupos</summary>
+              <div class="pt-3">
+                <label for="cfg-managed-links" class="block text-sm font-bold mb-1.5">Títulos e links dos grupos</label>
                 <textarea id="cfg-managed-links" rows="5" maxlength="6000" aria-describedby="cfg-managed-links-help" class="w-full p-3 rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-300 dark:border-slate-700"></textarea>
                 <p id="cfg-managed-links-help" class="mt-1 text-sm text-slate-600 dark:text-slate-400">Um link por linha: título | endereço HTTPS. Convites de grupos devem usar chat.whatsapp.com ou t.me/telegram.me. Não inclua links que não foram fornecidos e autorizados.</p>
               </div>
+              </details>
               <button type="submit" class="px-6 py-3 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-bold text-sm">Salvar Contatos e Redes Sociais</button>
             </form>
+            </details>
 
             <!-- Criar ou editar publicação de conteúdo próprio -->
+            <details class="rounded-xl border border-slate-200 dark:border-slate-700 p-4">
+              <summary class="cursor-pointer rounded-lg p-3 font-bold text-cyan-900 dark:text-cyan-200 focus-visible:outline">Publicações</summary>
             <form id="admin-news-form" class="space-y-4 pt-6 border-t border-slate-200 dark:border-slate-800">
               <h3 id="news-form-heading" class="text-lg font-bold text-slate-900 dark:text-white">Criar uma publicação</h3>
               <input id="news-edit-id" type="hidden" value="" />
@@ -77,5 +91,7 @@
                 <label for="news-body-input" class="block text-sm font-bold mb-1.5">Conteúdo da publicação</label>
                 <textarea id="news-body-input" rows="4" maxlength="10000" placeholder="Escreva o conteúdo próprio que deseja publicar." class="w-full p-3 rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-300 dark:border-slate-700"></textarea>
               </div>
-              <div>
+              <details class="rounded-xl border border-cyan-300 dark:border-cyan-800 p-4">
+                <summary class="cursor-pointer rounded-lg p-3 font-bold text-cyan-900 dark:text-cyan-200 focus-visible:outline">Extra — convite de grupo</summary>
+              <div class="pt-3">
                 <label for="news-whatsapp-group-link" class="block text-sm font-bold mb-1.5">Link do grupo do WhatsApp (opcional)</label>
