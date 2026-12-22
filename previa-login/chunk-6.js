@@ -88,9 +88,24 @@
       }
     });
 
+    // Recolher apenas o painel que acabou de ser salvo. Fechar também os detalhes
+    // internos desse formulário evita deixar campos salvos abertos ao reabrir a área.
+    // A ação só é chamada depois da confirmação de sucesso do Firestore.
+    function closeSavedAdminDetails(form) {
+      const section = form.closest("details");
+      if (!section) return;
+      section.querySelectorAll("details").forEach(detail => {
+        detail.open = false;
+      });
+      section.open = false;
+      const summary = Array.from(section.children).find(child => child.tagName === "SUMMARY");
+      if (summary) summary.focus();
+    }
+
     // Salvar configurações do site (Admin)
     document.getElementById("admin-site-config-form").addEventListener("submit", async (e) => {
       e.preventDefault();
+      const form = e.currentTarget;
       if (!isAdminUser || !db) return announce("Apenas o administrador pode salvar alterações.", "error");
       const updated = {
         titulo: document.getElementById("cfg-titulo").value.trim(),
@@ -111,6 +126,7 @@
       try {
         await setDoc(doc(db, "artifacts", appId, "public", "data", "config", "site"), updated, { merge: true });
         announce("Informações do site atualizadas com sucesso!", "success");
+        closeSavedAdminDetails(form);
       } catch (err) {
         console.error("Falha ao salvar configurações:", err);
         announce(firestoreErrorMessage(err, "salvar as informações do site"), "error");
@@ -120,6 +136,7 @@
     // Atualizar vários links, telefones e e-mails públicos (Admin)
     document.getElementById("admin-contacts-form").addEventListener("submit", async (e) => {
       e.preventDefault();
+      const form = e.currentTarget;
       if (!isAdminUser || !db) return announce("Apenas o administrador autorizado pode salvar contatos.", "error");
       const updated = {
         ...siteConfig,
@@ -136,6 +153,7 @@
       try {
         await setDoc(doc(db, "artifacts", appId, "public", "data", "config", "site"), updated, { merge: true });
         announce("Contatos e redes sociais atualizados.", "success");
+        closeSavedAdminDetails(form);
       } catch (err) {
         console.error("Falha ao salvar contatos públicos:", err);
         announce(firestoreErrorMessage(err, "salvar contatos e redes sociais"), "error");
