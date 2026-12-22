@@ -5,11 +5,24 @@
       document.getElementById("news-edit-id").value = item.id;
       document.getElementById("news-title-input").value = item.titulo;
       document.getElementById("news-body-input").value = item.conteudo;
-      document.getElementById("news-whatsapp-group-link").value = item.whatsappGroupLink || "";
-      document.getElementById("news-youtube-video-url").value = item.youtubeVideoUrl || "";
+      const groupInfo = storedGroupLink(item);
+      const videoInfo = storedVideoLink(item);
+      document.getElementById("news-group-platform").value = groupInfo.platform;
+      const groupValue = (Object.prototype.hasOwnProperty.call(item, "groupUrl") ? item.groupUrl : item.whatsappGroupLink) || "";
+      document.getElementById("news-whatsapp-group-link").value = groupValue;
+      if (groupValue) document.getElementById("news-group-platform").closest("details").open = true;
+      document.getElementById("news-video-platform").value = videoInfo.platform;
+      const videoValue = (Object.prototype.hasOwnProperty.call(item, "videoUrl") ? item.videoUrl : item.youtubeVideoUrl) || "";
+      document.getElementById("news-video-url").value = videoValue;
+      if (videoValue) document.getElementById("news-video-platform").closest("details").open = true;
       document.getElementById("news-form-heading").textContent = "Editando publicação";
       document.getElementById("btn-cancel-edit-news").classList.remove("hidden");
-      document.getElementById("admin-news-form").scrollIntoView({ behavior: "smooth" });
+      const form = document.getElementById("admin-news-form");
+      for (let parent = form.parentElement; parent; parent = parent.parentElement) {
+        if (parent.tagName === "DETAILS") parent.open = true;
+      }
+      form.scrollIntoView({ behavior: "smooth" });
+      document.getElementById("news-title-input").focus();
     }
 
     const APPROVED_VIDEO = {
@@ -81,7 +94,9 @@
       document.getElementById("news-title-input").value = "";
       document.getElementById("news-body-input").value = "";
       document.getElementById("news-whatsapp-group-link").value = "";
-      document.getElementById("news-youtube-video-url").value = "";
+      document.getElementById("news-group-platform").value = "";
+      document.getElementById("news-video-url").value = "";
+      document.getElementById("news-video-platform").value = "";
       document.getElementById("news-form-heading").textContent = "Criar uma publicação";
       document.getElementById("btn-cancel-edit-news").classList.add("hidden");
     }

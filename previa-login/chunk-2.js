@@ -45,40 +45,42 @@
             </div>
           </div>
         `;
-        const groupInviteUrl = validateWhatsAppInvite(item.whatsappGroupLink);
+        const groupInfo = storedGroupLink(item);
+        const videoInfo = storedVideoLink(item);
         const contentColumn = article.querySelector(".flex-1");
-        if (groupInviteUrl) {
+        if (groupInfo.url) {
           const linkRow = document.createElement("p");
           linkRow.className = "mt-3";
           const groupLink = document.createElement("a");
-          groupLink.href = groupInviteUrl;
+          groupLink.href = groupInfo.url;
           groupLink.target = "_blank";
           groupLink.rel = "noopener noreferrer";
           groupLink.className = "inline-flex items-center rounded-xl bg-emerald-700 px-4 py-2.5 font-bold text-white hover:bg-emerald-600";
-          groupLink.textContent = "Abrir convite do grupo do WhatsApp";
-          groupLink.setAttribute("aria-label", "Abrir convite do grupo do WhatsApp em nova aba");
+          const groupName = groupInfo.platform === "telegram" ? "Telegram" : "WhatsApp";
+          groupLink.textContent = `Abrir grupo no ${groupName}`;
+          groupLink.setAttribute("aria-label", `Abrir link do grupo no ${groupName} em nova aba`);
           linkRow.appendChild(groupLink);
           contentColumn.appendChild(linkRow);
-        } else if (item.whatsappGroupLink) {
+        } else if (groupInfo.invalid) {
           const invalidLinkNote = document.createElement("p");
           invalidLinkNote.className = "mt-3 text-sm text-slate-600 dark:text-slate-400";
           invalidLinkNote.textContent = "O link do grupo não está disponível porque o endereço não é válido.";
           contentColumn.appendChild(invalidLinkNote);
         }
-        const youtubeVideoUrl = validateYouTubeVideoUrl(item.youtubeVideoUrl);
-        if (youtubeVideoUrl) {
+        if (videoInfo.url) {
           const videoRow = document.createElement("p");
           videoRow.className = "mt-3";
           const videoLink = document.createElement("a");
-          videoLink.href = youtubeVideoUrl;
+          videoLink.href = videoInfo.url;
           videoLink.target = "_blank";
           videoLink.rel = "noopener noreferrer";
           videoLink.className = "inline-flex items-center rounded-xl bg-red-700 px-4 py-2.5 font-bold text-white hover:bg-red-600";
-          videoLink.textContent = "Assistir vídeo no YouTube";
-          videoLink.setAttribute("aria-label", `Assistir ao vídeo do YouTube associado à publicação: ${item.titulo}. Abre em nova aba.`);
+          const videoName = { youtube: "YouTube", instagram: "Instagram", facebook: "Facebook", tiktok: "TikTok" }[videoInfo.platform];
+          videoLink.textContent = `Assistir vídeo no ${videoName}`;
+          videoLink.setAttribute("aria-label", `Abrir o vídeo no ${videoName}, associado à publicação: ${item.titulo}. Abre em nova aba.`);
           videoRow.appendChild(videoLink);
           contentColumn.appendChild(videoRow);
-        } else if (item.youtubeVideoUrl) {
+        } else if (videoInfo.invalid) {
           const invalidVideoNote = document.createElement("p");
           invalidVideoNote.className = "mt-3 text-sm text-slate-600 dark:text-slate-400";
           invalidVideoNote.textContent = "O vídeo não está disponível porque o endereço não é válido.";
