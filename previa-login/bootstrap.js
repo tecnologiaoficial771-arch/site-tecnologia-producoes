@@ -20,7 +20,7 @@ try {
   for (const name of ["chunk-1.js", "chunk-2.js", "chunk-3.js", "chunk-4.js", "chunk-5.js", "chunk-6.js", "chunk-7.js"]) {
     await new Promise((resolve, reject) => {
       const script = document.createElement("script");
-      script.src = new URL(name, import.meta.url).href;
+      script.src = assetUrl(name).href;
       script.onload = resolve;
       script.onerror = () => reject(new Error("Falha ao carregar " + name));
       document.head.append(script);
