@@ -93,6 +93,10 @@
                 <textarea id="news-body-input" rows="4" maxlength="10000" placeholder="Escreva o conteúdo próprio que deseja publicar." class="w-full p-3 rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-300 dark:border-slate-700"></textarea>
               </div>
               <details class="rounded-xl border border-cyan-300 dark:border-cyan-800 p-4">
-                <summary class="cursor-pointer rounded-lg p-3 font-bold text-cyan-900 dark:text-cyan-200 focus-visible:outline">Extra — convite de grupo</summary>
+                <summary class="cursor-pointer rounded-lg p-3 font-bold text-cyan-900 dark:text-cyan-200 focus-visible:outline">Extra — link de grupo de conversa</summary>
               <div class="pt-3">
-                <label for="news-whatsapp-group-link" class="block text-sm font-bold mb-1.5">Link do grupo do WhatsApp (opcional)</label>
+                <label for="news-group-platform" class="block text-sm font-bold mb-1.5">Rede do grupo de conversa (opcional)</label>
+                <select id="news-group-platform" aria-describedby="news-group-help" class="w-full p-3 rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-300 dark:border-slate-700">
+                  <option value="">Selecione a rede do grupo</option><option value="whatsapp">WhatsApp</option><option value="telegram">Telegram</option>
+                </select>
+                <label for="news-whatsapp-group-link" class="block text-sm font-bold mt-3 mb-1.5">Link do grupo (opcional)</label>
