@@ -1,13 +1,20 @@
 
-                <input id="news-whatsapp-group-link" type="url" maxlength="256" inputmode="url" autocomplete="url" aria-describedby="news-whatsapp-group-help" placeholder="https://chat.whatsapp.com/…" class="w-full p-3 rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-300 dark:border-slate-700" />
-                <p id="news-whatsapp-group-help" class="mt-1 text-sm text-slate-600 dark:text-slate-400">Aceita somente links HTTPS de convite em chat.whatsapp.com. Quem abrir o link escolhe se deseja entrar no grupo.</p>
+                <input id="news-whatsapp-group-link" type="url" maxlength="256" inputmode="url" autocomplete="url" aria-describedby="news-group-help" placeholder="https://chat.whatsapp.com/… ou https://t.me/…" class="w-full p-3 rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-300 dark:border-slate-700" />
+                <p id="news-group-help" class="mt-1 text-sm text-slate-600 dark:text-slate-400">Escolha WhatsApp ou Telegram e informe um link HTTPS válido de convite ou grupo. O visitante decide se quer abrir ou entrar.</p>
               </div>
               </details>
-              <div>
-                <label for="news-youtube-video-url" class="block text-sm font-bold mb-1.5">Link do vídeo do YouTube (opcional)</label>
-                <input id="news-youtube-video-url" type="url" maxlength="256" inputmode="url" autocomplete="url" aria-describedby="news-youtube-video-help" placeholder="https://www.youtube.com/watch?v=…" class="w-full p-3 rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-300 dark:border-slate-700" />
-                <p id="news-youtube-video-help" class="mt-1 text-sm text-slate-600 dark:text-slate-400">Aceita links HTTPS de vídeo, youtu.be ou Shorts. O botão público abre o YouTube em uma nova aba; nenhum vídeo externo é incorporado.</p>
-              </div>
+              <details class="rounded-xl border border-cyan-300 dark:border-cyan-800 p-4">
+                <summary class="cursor-pointer rounded-lg p-3 font-bold text-cyan-900 dark:text-cyan-200 focus-visible:outline">Extra — link de vídeo</summary>
+                <div class="pt-3">
+                  <label for="news-video-platform" class="block text-sm font-bold mb-1.5">Rede social do vídeo (opcional)</label>
+                  <select id="news-video-platform" aria-describedby="news-video-help" class="w-full p-3 rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-300 dark:border-slate-700">
+                    <option value="">Selecione a rede social</option><option value="youtube">YouTube</option><option value="instagram">Instagram</option><option value="facebook">Facebook</option><option value="tiktok">TikTok</option>
+                  </select>
+                  <label for="news-video-url" class="block text-sm font-bold mt-3 mb-1.5">Link do vídeo (opcional)</label>
+                  <input id="news-video-url" type="url" maxlength="256" inputmode="url" autocomplete="url" aria-describedby="news-video-help" placeholder="https://…" class="w-full p-3 rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-300 dark:border-slate-700" />
+                  <p id="news-video-help" class="mt-1 text-sm text-slate-600 dark:text-slate-400">Escolha YouTube, Instagram, Facebook ou TikTok e informe um link HTTPS válido. O site apenas salva o link; não publica nem envia conteúdo às redes.</p>
+                </div>
+              </details>
               <div class="flex flex-wrap gap-3">
                 <button type="submit" class="px-6 py-3 rounded-xl bg-emerald-700 hover:bg-emerald-600 text-white font-bold text-sm">
                   Publicar conteúdo
