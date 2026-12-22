@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="pt-BR" class="dark">
 <head>
+  <script>if(new URLSearchParams(location.search).get("admin")==="1")document.documentElement.classList.add("admin-link-mode");</script>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Tecnologia Produções em Melgaço, PA | Aplicativos Android, Conteúdo e Rádio</title>
@@ -54,6 +55,10 @@
       scroll-behavior: smooth;
     }
     [hidden] { display: none !important; }
+    html.admin-link-mode #site-access { display: flex !important; }
+    html.admin-link-mode:not(.owner-authenticated) header,
+    html.admin-link-mode:not(.owner-authenticated) main,
+    html.admin-link-mode:not(.owner-authenticated) footer { display: none !important; }
     /* Classe utilitária para texto apenas para leitores de tela */
     .sr-only-focusable:not(:focus):not(:focus-within) {
       position: absolute;
@@ -88,7 +93,20 @@
     aria-live="polite"
     class="fixed bottom-4 left-4 right-4 sm:left-auto sm:right-6 sm:max-w-md z-50 flex flex-col gap-2 pointer-events-none"
   ></div>
-<!-- CABEÇALHO PRINCIPAL -->
+
+    <section id="site-access" hidden aria-labelledby="site-access-title" class="min-h-screen flex items-center justify-center px-4 sm:px-6 py-10 bg-slate-50 dark:bg-[#0b1120]">
+      <div class="max-w-xl mx-auto rounded-2xl border border-cyan-300 dark:border-cyan-800 bg-cyan-50 dark:bg-cyan-950/40 p-5">
+        <h1 id="site-access-title" class="text-2xl font-extrabold text-slate-900 dark:text-white">Acesso do proprietário</h1>
+        <p id="site-access-status" role="status" aria-live="polite" class="text-sm text-slate-700 dark:text-slate-300 mt-2">Entre com a conta Google autorizada para abrir os controles privados.</p>
+        <p id="embedded-login-help" hidden class="text-sm text-amber-900 dark:text-amber-200 mt-3">O login Google pode não funcionar dentro do Google Sites. Abra o link privado direto em uma nova aba para entrar.</p>
+        <div class="flex flex-wrap gap-3 mt-4">
+          <form id="site-login-form"><button id="btn-google-login" type="submit" class="px-5 py-3 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-bold">Entrar com Google</button></form>
+          <a id="open-direct-site" hidden href="https://tecnologiaoficial771-arch.github.io/site-tecnologia-producoes/?admin=1" target="_blank" rel="noopener noreferrer" class="px-5 py-3 rounded-xl bg-white dark:bg-slate-800 border border-cyan-500 text-cyan-900 dark:text-cyan-200 font-bold">Abrir link privado direto</a>
+        </div>
+      </div>
+    </section>
+
+  <!-- CABEÇALHO PRINCIPAL -->
   <header class="sticky top-0 z-40 bg-white/95 dark:bg-[#0b1120]/95 backdrop-blur border-b border-slate-200 dark:border-slate-800">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 py-3 flex items-center justify-between gap-3">
       <!-- Marca / Logo -->
@@ -124,11 +142,8 @@
         <a id="nav-admin-desktop" hidden href="#painel-admin" class="px-3 py-2 rounded-lg text-sm font-semibold text-cyan-800 dark:text-cyan-300 bg-cyan-100 dark:bg-cyan-950/60 hover:bg-cyan-200 dark:hover:bg-cyan-900/70 transition">Admin</a>
       </nav>
 
-      <!-- Ações do Cabeçalho -->
+      <!-- Ações do Cabeçalho (Tema + Menu Mobile) -->
       <div class="flex items-center gap-2">
-        <form id="site-login-form" aria-label="Entrar com Google">
-          <button id="btn-google-login" type="submit" class="px-3 py-2 rounded-lg border border-slate-300 dark:border-slate-700 text-xs sm:text-sm font-semibold hover:bg-slate-100 dark:hover:bg-slate-800">Entrar com Google</button>
-        </form>
         <button
           id="btn-theme-toggle"
           type="button"
@@ -606,7 +621,10 @@ Use os canais abaixo para falar com a Tecnologia Produções ou acompanhar nossa
       © <span id="current-year"></span> Tecnologia Produções. Todos os direitos reservados.
     </p>
   </footer>
-<!-- LÓGICA PRINCIPAL + FIREBASE AUTH & FIRESTORE -->
+
+
+
+  <!-- LÓGICA PRINCIPAL + FIREBASE AUTH & FIRESTORE -->
   <script>
     // Configuração pública Firebase deste projeto. Não contém credenciais privadas.
     window.__firebase_config = "{\"apiKey\":\"AIzaSyBMO4CatANXUgbzYh43Cg4RzAYZXmykd48\",\"authDomain\":\"site-tecnologia-producoes.firebaseapp.com\",\"projectId\":\"site-tecnologia-producoes\",\"storageBucket\":\"site-tecnologia-producoes.firebasestorage.app\",\"messagingSenderId\":\"376022242763\",\"appId\":\"1:376022242763:web:7bbedc75c535bda675124e\"}";
@@ -649,8 +667,9 @@ Use os canais abaixo para falar com a Tecnologia Produções ou acompanhar nossa
     let currentUser = null;
     let isAdminUser = false;
     let visitorMode = false;
-    const DIRECT_SITE_URL = "https://tecnologiaoficial771-arch.github.io/site-tecnologia-producoes/";
+    const DIRECT_SITE_URL = "https://tecnologiaoficial771-arch.github.io/site-tecnologia-producoes/?admin=1";
     const IS_EMBEDDED = window.self !== window.top;
+    const IS_ADMIN_LINK = new URLSearchParams(window.location.search).get("admin") === "1";
     // Publicações existem somente no Firestore. IDs excluídos ficam ocultos nesta sessão
     // para que snapshots locais atrasados não as mostrem novamente após a confirmação.
     let allNews = [];
@@ -1227,10 +1246,10 @@ Use os canais abaixo para falar com a Tecnologia Produções ou acompanhar nossa
     function openDirectSiteForLogin() {
       const opened = window.open(DIRECT_SITE_URL, "_blank");
       if (opened) opened.opener = null;
-      const status = opened
+      const status = document.getElementById("site-access-status");
+      status.textContent = opened
         ? "O site direto foi aberto em outra aba. Nela, toque em Entrar com Google."
-        : "O navegador bloqueou a nova aba. Tente abrir o site direto para entrar.";
-      announce(status, opened ? "info" : "error");
+        : "O navegador bloqueou a nova aba. Use o botão Abrir site direto para entrar.";
       return Boolean(opened);
     }
 
@@ -1238,22 +1257,36 @@ Use os canais abaixo para falar com a Tecnologia Produções ou acompanhar nossa
       const visitorStatus = document.getElementById("visitor-auth-status");
       const visitorSection = document.getElementById("area-visitante");
       const visitorPanel = document.getElementById("visitor-favorites-panel");
+      const accessSection = document.getElementById("site-access");
       const adminSection = document.getElementById("painel-admin");
-      const loginForm = document.getElementById("site-login-form");
-      const adminControls = document.getElementById("admin-controls");
-      const authorizedOwner = Boolean(currentUser && !currentUser.isAnonymous && isAdminUser);
-      // O conteúdo público permanece acessível sem sessão; áreas privadas só aparecem
-      // depois da confirmação do token Google verificado da conta proprietária.
+      const siteHeader = document.querySelector("header");
+      const siteMain = document.getElementById("conteudo-principal");
+      const siteFooter = document.querySelector("footer");
+      const authenticated = Boolean(currentUser && !currentUser.isAnonymous);
+      // Somente o link privado ?admin=1 abre controles; autenticação Google verificada permanece obrigatória.
+      const authorizedOwner = IS_ADMIN_LINK && authenticated && isAdminUser;
+      const siteEntered = !IS_ADMIN_LINK || authorizedOwner;
+
+      document.documentElement?.classList.toggle("owner-authenticated", authorizedOwner);
+      accessSection.hidden = siteEntered;
+      for (const region of [siteHeader, siteMain, siteFooter]) {
+        region.hidden = !siteEntered;
+        region.setAttribute("aria-hidden", String(!siteEntered));
+      }
+      // Accounts other than the owner are public readers only: no favorites or management panels.
       visitorSection.hidden = !authorizedOwner;
       adminSection.hidden = !authorizedOwner;
       visitorPanel.classList.toggle("hidden", !authorizedOwner);
-      adminControls.classList.toggle("hidden", !authorizedOwner);
-      loginForm.classList.toggle("hidden", authorizedOwner);
-      for (const id of ["nav-favorites-desktop", "nav-favorites-mobile", "nav-admin-desktop", "nav-admin-mobile"]) {
-        const link = document.getElementById(id);
-        if (link) link.hidden = !authorizedOwner;
+
+      for (const id of ["nav-favorites-desktop", "nav-favorites-mobile"]) {
+        document.getElementById(id).hidden = !authorizedOwner;
       }
-      if (visitorStatus) visitorStatus.textContent = "";
+      for (const id of ["nav-admin-desktop", "nav-admin-mobile"]) {
+        document.getElementById(id).hidden = !authorizedOwner;
+      }
+
+      // This legacy status lives in a hidden panel; keep it blank so no visitor notice leaks.
+      visitorStatus.textContent = "";
       renderNews();
     }
 
@@ -1329,7 +1362,7 @@ Use os canais abaixo para falar com a Tecnologia Produções ou acompanhar nossa
     async function toggleFavorite(newsId) {
       if (!currentUser || currentUser.isAnonymous) {
         announce("Entre na sua conta de visitante para salvar favoritos.", "info");
-        document.getElementById("area-visitante").hidden = true;
+        document.getElementById("site-access").scrollIntoView({ behavior: "smooth" });
         return;
       }
       try {
@@ -1362,17 +1395,18 @@ Use os canais abaixo para falar com a Tecnologia Produções ou acompanhar nossa
         return;
       }
       if (!auth) {
-        return announce("Autenticação indisponível neste momento; o conteúdo público continua disponível.", "error");
+        document.getElementById("site-access-status").textContent = "A conexão de login não foi iniciada. Você pode tentar recarregar ou continuar como visitante.";
+        return announce("Autenticação indisponível neste momento.", "error");
       }
       try {
         await startGoogleSignIn();
       } catch (err) {
         console.error("Falha no login Google:", err);
         const message = authErrorMessage(err, "entrar com o Google");
+        document.getElementById("site-access-status").textContent = message;
         announce(message, "error");
       }
     });
-
 
     document.getElementById("btn-visitor-logout").addEventListener("click", async () => {
       if (!auth) return;
