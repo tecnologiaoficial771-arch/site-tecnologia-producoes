@@ -88,26 +88,8 @@
     aria-live="polite"
     class="fixed bottom-4 left-4 right-4 sm:left-auto sm:right-6 sm:max-w-md z-50 flex flex-col gap-2 pointer-events-none"
   ></div>
-
-    <section id="site-access" aria-labelledby="site-access-title" class="min-h-screen flex items-center justify-center px-4 sm:px-6 py-10 bg-slate-50 dark:bg-[#0b1120]">
-      <div class="max-w-5xl mx-auto rounded-2xl border border-cyan-300 dark:border-cyan-800 bg-cyan-50 dark:bg-cyan-950/40 p-5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
-        <div>
-          <h1 id="site-access-title" class="text-2xl font-extrabold text-slate-900 dark:text-white">Tecnologia Produções</h1>
-          <p id="site-access-status" role="status" aria-live="polite" class="text-sm text-slate-700 dark:text-slate-300 mt-2">Entre com Google para identificar sua conta, ou continue como visitante.</p>
-          <p id="embedded-login-help" hidden class="text-sm text-amber-900 dark:text-amber-200 mt-3">O login Google pode não funcionar dentro do Google Sites. Abra o site direto em uma nova aba e toque em “Entrar com Google” lá.</p>
-        </div>
-        <div class="flex flex-wrap gap-3">
-          <form id="site-login-form">
-            <button id="btn-google-login" type="submit" class="px-5 py-3 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-bold">Entrar com Google</button>
-          </form>
-          <button id="btn-continue-guest" type="button" class="px-5 py-3 rounded-xl bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-600 font-bold">Continuar como visitante</button>
-          <a id="open-direct-site" hidden href="https://tecnologiaoficial771-arch.github.io/site-tecnologia-producoes/" target="_blank" rel="noopener noreferrer" class="px-5 py-3 rounded-xl bg-white dark:bg-slate-800 border border-cyan-500 text-cyan-900 dark:text-cyan-200 font-bold">Abrir site direto para entrar</a>
-        </div>
-      </div>
-    </section>
-
-  <!-- CABEÇALHO PRINCIPAL -->
-  <header hidden aria-hidden="true" class="sticky top-0 z-40 bg-white/95 dark:bg-[#0b1120]/95 backdrop-blur border-b border-slate-200 dark:border-slate-800">
+<!-- CABEÇALHO PRINCIPAL -->
+  <header class="sticky top-0 z-40 bg-white/95 dark:bg-[#0b1120]/95 backdrop-blur border-b border-slate-200 dark:border-slate-800">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 py-3 flex items-center justify-between gap-3">
       <!-- Marca / Logo -->
       <a
@@ -142,8 +124,11 @@
         <a id="nav-admin-desktop" hidden href="#painel-admin" class="px-3 py-2 rounded-lg text-sm font-semibold text-cyan-800 dark:text-cyan-300 bg-cyan-100 dark:bg-cyan-950/60 hover:bg-cyan-200 dark:hover:bg-cyan-900/70 transition">Admin</a>
       </nav>
 
-      <!-- Ações do Cabeçalho (Tema + Menu Mobile) -->
+      <!-- Ações do Cabeçalho -->
       <div class="flex items-center gap-2">
+        <form id="site-login-form" aria-label="Entrar com Google">
+          <button id="btn-google-login" type="submit" class="px-3 py-2 rounded-lg border border-slate-300 dark:border-slate-700 text-xs sm:text-sm font-semibold hover:bg-slate-100 dark:hover:bg-slate-800">Entrar com Google</button>
+        </form>
         <button
           id="btn-theme-toggle"
           type="button"
@@ -186,7 +171,7 @@
   </header>
 
   <!-- CONTEÚDO PRINCIPAL -->
-  <main id="conteudo-principal" hidden aria-hidden="true" class="flex-1 w-full">
+  <main id="conteudo-principal" class="flex-1 w-full">
 
     <!-- 1. HERO / APRESENTAÇÃO -->
     <section id="inicio" aria-labelledby="hero-titulo" class="py-12 sm:py-20 px-4 sm:px-6 border-b border-slate-200 dark:border-slate-800/80">
@@ -602,7 +587,7 @@ Use os canais abaixo para falar com a Tecnologia Produções ou acompanhar nossa
   </main>
 
   <!-- RODAPÉ -->
-  <footer hidden aria-hidden="true" class="bg-white dark:bg-[#080d1a] border-t border-slate-200 dark:border-slate-800 py-8 px-4 sm:px-6 mt-auto">
+  <footer class="bg-white dark:bg-[#080d1a] border-t border-slate-200 dark:border-slate-800 py-8 px-4 sm:px-6 mt-auto">
     <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left">
       <div>
         <p class="font-extrabold text-slate-900 dark:text-white">Tecnologia Produções</p>
@@ -621,35 +606,7 @@ Use os canais abaixo para falar com a Tecnologia Produções ou acompanhar nossa
       © <span id="current-year"></span> Tecnologia Produções. Todos os direitos reservados.
     </p>
   </footer>
-
-  <!-- A navegação pública ainda pode ser aberta se o módulo de autenticação não carregar. -->
-  <script>
-    const accessGate = document.getElementById("site-access");
-    const directSiteUrl = "https://tecnologiaoficial771-arch.github.io/site-tecnologia-producoes/";
-    const embeddedPage = window.self !== window.top;
-    if (embeddedPage) {
-      document.getElementById("embedded-login-help").hidden = false;
-      document.getElementById("open-direct-site").hidden = false;
-      document.getElementById("site-login-form")?.addEventListener("submit", (event) => {
-        event.preventDefault();
-        event.stopImmediatePropagation();
-        const opened = window.open(directSiteUrl, "_blank");
-        if (opened) opened.opener = null;
-        document.getElementById("site-access-status").textContent = opened
-          ? "O site direto foi aberto em outra aba. Nela, toque em Entrar com Google."
-          : "A nova aba foi bloqueada. Toque em Abrir site direto para entrar.";
-      });
-    }
-    document.getElementById("btn-continue-guest")?.addEventListener("click", () => {
-      accessGate.hidden = true;
-      for (const region of [document.querySelector("header"), document.getElementById("conteudo-principal"), document.querySelector("footer")]) {
-        region.hidden = false;
-        region.setAttribute("aria-hidden", "false");
-      }
-    });
-  </script>
-
-  <!-- LÓGICA PRINCIPAL + FIREBASE AUTH & FIRESTORE -->
+<!-- LÓGICA PRINCIPAL + FIREBASE AUTH & FIRESTORE -->
   <script>
     // Configuração pública Firebase deste projeto. Não contém credenciais privadas.
     window.__firebase_config = "{\"apiKey\":\"AIzaSyBMO4CatANXUgbzYh43Cg4RzAYZXmykd48\",\"authDomain\":\"site-tecnologia-producoes.firebaseapp.com\",\"projectId\":\"site-tecnologia-producoes\",\"storageBucket\":\"site-tecnologia-producoes.firebasestorage.app\",\"messagingSenderId\":\"376022242763\",\"appId\":\"1:376022242763:web:7bbedc75c535bda675124e\"}";
@@ -1270,10 +1227,10 @@ Use os canais abaixo para falar com a Tecnologia Produções ou acompanhar nossa
     function openDirectSiteForLogin() {
       const opened = window.open(DIRECT_SITE_URL, "_blank");
       if (opened) opened.opener = null;
-      const status = document.getElementById("site-access-status");
-      status.textContent = opened
+      const status = opened
         ? "O site direto foi aberto em outra aba. Nela, toque em Entrar com Google."
-        : "O navegador bloqueou a nova aba. Use o botão Abrir site direto para entrar.";
+        : "O navegador bloqueou a nova aba. Tente abrir o site direto para entrar.";
+      announce(status, opened ? "info" : "error");
       return Boolean(opened);
     }
 
@@ -1281,34 +1238,22 @@ Use os canais abaixo para falar com a Tecnologia Produções ou acompanhar nossa
       const visitorStatus = document.getElementById("visitor-auth-status");
       const visitorSection = document.getElementById("area-visitante");
       const visitorPanel = document.getElementById("visitor-favorites-panel");
-      const accessSection = document.getElementById("site-access");
       const adminSection = document.getElementById("painel-admin");
-      const siteHeader = document.querySelector("header");
-      const siteMain = document.getElementById("conteudo-principal");
-      const siteFooter = document.querySelector("footer");
-      const authenticated = Boolean(currentUser && !currentUser.isAnonymous);
-      const authorizedOwner = authenticated && isAdminUser;
-      const siteEntered = authenticated || visitorMode;
-
-      accessSection.hidden = siteEntered;
-      for (const region of [siteHeader, siteMain, siteFooter]) {
-        region.hidden = !siteEntered;
-        region.setAttribute("aria-hidden", String(!siteEntered));
-      }
-      // Accounts other than the owner are public readers only: no favorites or management panels.
+      const loginForm = document.getElementById("site-login-form");
+      const adminControls = document.getElementById("admin-controls");
+      const authorizedOwner = Boolean(currentUser && !currentUser.isAnonymous && isAdminUser);
+      // O conteúdo público permanece acessível sem sessão; áreas privadas só aparecem
+      // depois da confirmação do token Google verificado da conta proprietária.
       visitorSection.hidden = !authorizedOwner;
       adminSection.hidden = !authorizedOwner;
       visitorPanel.classList.toggle("hidden", !authorizedOwner);
-
-      for (const id of ["nav-favorites-desktop", "nav-favorites-mobile"]) {
-        document.getElementById(id).hidden = !authorizedOwner;
+      adminControls.classList.toggle("hidden", !authorizedOwner);
+      loginForm.classList.toggle("hidden", authorizedOwner);
+      for (const id of ["nav-favorites-desktop", "nav-favorites-mobile", "nav-admin-desktop", "nav-admin-mobile"]) {
+        const link = document.getElementById(id);
+        if (link) link.hidden = !authorizedOwner;
       }
-      for (const id of ["nav-admin-desktop", "nav-admin-mobile"]) {
-        document.getElementById(id).hidden = !authorizedOwner;
-      }
-
-      // This legacy status lives in a hidden panel; keep it blank so no visitor notice leaks.
-      visitorStatus.textContent = "";
+      if (visitorStatus) visitorStatus.textContent = "";
       renderNews();
     }
 
@@ -1384,7 +1329,7 @@ Use os canais abaixo para falar com a Tecnologia Produções ou acompanhar nossa
     async function toggleFavorite(newsId) {
       if (!currentUser || currentUser.isAnonymous) {
         announce("Entre na sua conta de visitante para salvar favoritos.", "info");
-        document.getElementById("site-access").scrollIntoView({ behavior: "smooth" });
+        document.getElementById("area-visitante").hidden = true;
         return;
       }
       try {
@@ -1417,24 +1362,17 @@ Use os canais abaixo para falar com a Tecnologia Produções ou acompanhar nossa
         return;
       }
       if (!auth) {
-        document.getElementById("site-access-status").textContent = "A conexão de login não foi iniciada. Você pode tentar recarregar ou continuar como visitante.";
-        return announce("Autenticação indisponível neste momento.", "error");
+        return announce("Autenticação indisponível neste momento; o conteúdo público continua disponível.", "error");
       }
       try {
         await startGoogleSignIn();
       } catch (err) {
         console.error("Falha no login Google:", err);
         const message = authErrorMessage(err, "entrar com o Google");
-        document.getElementById("site-access-status").textContent = message;
         announce(message, "error");
       }
     });
 
-    document.getElementById("btn-continue-guest").addEventListener("click", () => {
-      visitorMode = true;
-      updateAuthUI();
-      document.getElementById("hero-titulo").focus?.();
-    });
 
     document.getElementById("btn-visitor-logout").addEventListener("click", async () => {
       if (!auth) return;
