@@ -993,29 +993,29 @@ Use os canais abaixo para falar com a Tecnologia Produções ou acompanhar nossa
       return "";
     }
 
-    function makeContactCard(title, detail, href, colorClass, opensNewTab = false) {
-      const link = document.createElement("a");
-      link.className = `p-5 rounded-2xl ${colorClass} text-white shadow-md transition flex items-center gap-4`;
-      link.href = href;
-      const accessibleTitle = title.toLocaleLowerCase("pt-BR").includes("whatsapp") ? "Abrir conversa no WhatsApp" : `${title}: ${detail}`;
-      link.setAttribute("aria-label", `${accessibleTitle}${opensNewTab ? " (abre em nova aba)" : ""}`);
-      if (opensNewTab) {
-        link.target = "_blank";
-        link.rel = "noopener noreferrer";
-      }
-      const text = document.createElement("span");
-      text.className = "min-w-0";
-      const heading = document.createElement("span");
-      heading.className = "block font-extrabold text-lg";
-      heading.textContent = title;
-      const value = document.createElement("span");
-      value.className = "block text-sm break-all opacity-90";
-      value.textContent = detail;
-      text.append(heading, value);
-      link.appendChild(text);
-      return link;
+    function publicContactLabel(title) {
+      const label = String(title || "").trim();
+      const normalized = label.toLocaleLowerCase("pt-BR");
+      if (normalized.includes("whatsapp")) return "Tecnologia Produções no WhatsApp";
+      if (normalized.includes("e-mail") || normalized.includes("email")) return "E-mail da Tecnologia Produções";
+      if (normalized.includes("youtube")) return "Canal da Tecnologia Produções no YouTube";
+      if (normalized.includes("facebook")) return "Facebook da Tecnologia Produções";
+      if (normalized.includes("instagram")) return "Instagram da Tecnologia Produções";
+      if (normalized.includes("tiktok")) return "TikTok da Tecnologia Produções";
+      return label;
     }
 
+    function makeContactCard(title, detail, href, colorClass, opensNewTab = false) {
+      const link = document.createElement("a");
+      link.className = "p-5 rounded-2xl " + colorClass + " text-white shadow-md transition flex items-center gap-4";
+      link.href = href;
+      const safeLabel = publicContactLabel(title);
+      link.setAttribute("aria-label", safeLabel + (opensNewTab ? " (abre em nova aba)" : ""));
+      if (opensNewTab) { link.target = "_blank"; link.rel = "noopener noreferrer"; }
+      const text = document.createElement("span"); text.className = "min-w-0";
+      const heading = document.createElement("span"); heading.className = "block font-extrabold text-lg"; heading.textContent = safeLabel;
+      text.appendChild(heading); link.appendChild(text); return link;
+    }
     function renderContactCards() {
       const container = document.getElementById("contact-cards");
       if (!container) return;
