@@ -1,0 +1,128 @@
+  <!-- CABEÇALHO PRINCIPAL -->
+  <header hidden class="sticky top-0 z-40 bg-white/95 dark:bg-[#0b1120]/95 backdrop-blur border-b border-slate-200 dark:border-slate-800">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-3 flex items-center justify-between gap-3">
+      <!-- Marca / Logo -->
+      <a
+        href="#inicio"
+        class="flex items-center gap-3 rounded-xl p-1"
+        aria-label="Tecnologia Produções — Ir para o início da página"
+      >
+        <img
+          src="../logo-tecnologia-producoes.jpg"
+          alt="Logotipo da Tecnologia Produções"
+          class="w-11 h-11 rounded-xl object-contain shadow-md shrink-0"
+          width="44"
+          height="44"
+        />
+        <div class="leading-tight">
+          <span class="block font-extrabold text-base sm:text-lg tracking-tight text-slate-900 dark:text-white">
+            Tecnologia Produções
+          </span>
+          <span class="block text-xs font-medium text-cyan-700 dark:text-cyan-300">
+            Melgaço • Pará
+          </span>
+        </div>
+      </a>
+
+      <!-- Navegação Desktop -->
+      <nav aria-label="Menu principal" class="hidden lg:flex items-center gap-1">
+        <a href="#inicio" class="px-3 py-2 rounded-lg text-sm font-semibold hover:bg-slate-200 dark:hover:bg-slate-800 transition">Início</a>
+        <a href="#sobre" class="px-3 py-2 rounded-lg text-sm font-semibold hover:bg-slate-200 dark:hover:bg-slate-800 transition">Sobre</a>
+        <a href="#novidades" class="px-3 py-2 rounded-lg text-sm font-semibold hover:bg-slate-200 dark:hover:bg-slate-800 transition">Publicações</a>
+        <a href="#contatos" class="px-3 py-2 rounded-lg text-sm font-semibold hover:bg-slate-200 dark:hover:bg-slate-800 transition">Contatos</a>
+        <a id="nav-favorites-desktop" hidden href="#area-visitante" class="px-3 py-2 rounded-lg text-sm font-semibold hover:bg-slate-200 dark:hover:bg-slate-800 transition">Favoritos</a>
+        <a id="nav-admin-desktop" hidden href="#painel-admin" class="px-3 py-2 rounded-lg text-sm font-semibold text-cyan-800 dark:text-cyan-300 bg-cyan-100 dark:bg-cyan-950/60 hover:bg-cyan-200 dark:hover:bg-cyan-900/70 transition">Admin</a>
+      </nav>
+
+      <!-- Ações do Cabeçalho (Tema + Menu Mobile) -->
+      <div class="flex items-center gap-2">
+        <button
+          id="btn-site-logout"
+          type="button"
+          hidden
+          aria-label="Sair da conta Google e fechar o conteúdo do site"
+          class="px-3 py-3 rounded-xl bg-slate-200 dark:bg-slate-800 text-slate-900 dark:text-white font-semibold text-sm hover:opacity-90 transition"
+        >
+          Sair da conta
+        </button>
+        <button
+          id="btn-theme-toggle"
+          type="button"
+          class="p-3 rounded-xl bg-slate-200 dark:bg-slate-800 text-slate-900 dark:text-cyan-300 font-semibold text-sm hover:opacity-90 transition flex items-center gap-2"
+          aria-label="Alternar entre tema escuro de alto contraste e tema claro"
+          aria-pressed="true"
+        >
+          <span id="theme-icon" aria-hidden="true">☀️</span>
+          <span class="hidden sm:inline" id="theme-label">Tema Claro</span>
+        </button>
+
+        <button
+          id="btn-menu-mobile"
+          type="button"
+          class="lg:hidden p-3 rounded-xl bg-slate-200 dark:bg-slate-800 text-slate-900 dark:text-white font-semibold"
+          aria-label="Abrir menu de navegação"
+          aria-expanded="false"
+          aria-controls="menu-mobile"
+        >
+          <span id="menu-icon" aria-hidden="true">☰</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Navegação Mobile -->
+    <nav
+      id="menu-mobile"
+      aria-label="Menu de navegação para celular"
+      class="hidden lg:hidden border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-[#0f172a] px-4 py-3"
+    >
+      <ul class="flex flex-col gap-2">
+        <li><a href="#inicio" class="mobile-nav-link block w-full p-3 rounded-xl font-semibold hover:bg-slate-100 dark:hover:bg-slate-800">Início</a></li>
+        <li><a href="#sobre" class="mobile-nav-link block w-full p-3 rounded-xl font-semibold hover:bg-slate-100 dark:hover:bg-slate-800">Sobre Nós e Serviços</a></li>
+        <li><a href="#novidades" class="mobile-nav-link block w-full p-3 rounded-xl font-semibold hover:bg-slate-100 dark:hover:bg-slate-800">Publicações</a></li>
+        <li><a href="#contatos" class="mobile-nav-link block w-full p-3 rounded-xl font-semibold hover:bg-slate-100 dark:hover:bg-slate-800">Contatos e Redes Sociais</a></li>
+        <li><a id="nav-favorites-mobile" hidden href="#area-visitante" class="mobile-nav-link block w-full p-3 rounded-xl font-semibold hover:bg-slate-100 dark:hover:bg-slate-800">Favoritos</a></li>
+        <li><a id="nav-admin-mobile" hidden href="#painel-admin" class="mobile-nav-link block w-full p-3 rounded-xl font-semibold text-cyan-800 dark:text-cyan-300 bg-cyan-50 dark:bg-cyan-950/60">Painel Administrativo</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- CONTEÚDO PRINCIPAL -->
+  <main hidden id="conteudo-principal" class="flex-1 w-full">
+
+    <div role="status" class="mx-auto max-w-5xl px-4 pt-4"><p class="rounded-xl border-2 border-amber-500 bg-amber-50 p-4 font-extrabold text-amber-950 dark:bg-amber-950 dark:text-amber-100">PRÉVIA DE VALIDAÇÃO — página separada; não é o site principal nem uma garantia de segurança de conteúdo estático.</p></div>
+
+    <!-- 1. HERO / APRESENTAÇÃO -->
+    <section id="inicio" aria-labelledby="hero-titulo" class="py-12 sm:py-20 px-4 sm:px-6 border-b border-slate-200 dark:border-slate-800/80">
+      <div class="max-w-5xl mx-auto text-center">
+        <!-- Badge de status editável pelo Admin -->
+        <p
+          id="site-status-badge"
+          class="inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs sm:text-sm font-bold bg-cyan-100 text-cyan-900 dark:bg-cyan-950 dark:text-cyan-300 border border-cyan-300 dark:border-cyan-800 mb-6"
+        >
+          <span class="w-2.5 h-2.5 rounded-full bg-emerald-500" aria-hidden="true"></span>
+          <span>Acessibilidade e Inclusão Digital em Melgaço - PA</span>
+        </p>
+
+        <h1
+          id="hero-titulo"
+          tabindex="-1"
+          class="text-3xl sm:text-5xl font-extrabold tracking-tight leading-tight text-slate-900 dark:text-white mb-6"
+        >
+          Tecnologia Produções
+        </h1>
+
+        <p
+          id="hero-descricao"
+          class="text-base sm:text-xl text-slate-700 dark:text-slate-300 max-w-3xl mx-auto leading-relaxed mb-8"
+        >
+          Desenvolvemos aplicativos Android e criamos conteúdo para internet, redes sociais e rádio, com foco em acessibilidade e inclusão de pessoas com deficiência visual.
+        </p>
+
+        <!-- Botões principais de ação -->
+        <div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-4 max-w-xl mx-auto">
+          <a
+            href="https://wa.me/559193571065?text=Ol%C3%A1%21%20Vim%20pelo%20site%20da%20Tecnologia%20Produ%C3%A7%C3%B5es."
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Tecnologia Produções no WhatsApp"
+            class="px-6 py-4 rounded-2xl bg-emerald-700 hover:bg-emerald-600 text-white font-bold text-base shadow-lg transition flex items-center justify-center gap-3"
