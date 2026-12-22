@@ -1,0 +1,123 @@
+
+            class="p-5 rounded-2xl bg-emerald-700 hover:bg-emerald-600 text-white shadow-md transition flex items-center gap-4"
+          >
+            <span class="text-3xl shrink-0" aria-hidden="true">💬</span>
+            <div>
+              <span class="block font-extrabold text-lg">Tecnologia Produções no WhatsApp</span>
+              <span class="block text-sm text-emerald-100">+55 91 9357-1065</span>
+            </div>
+          </a>
+
+          <!-- E-mail -->
+          <a
+            href="mailto:tecnologiaoficial771@gmail.com?subject=Contato%20pelo%20site&body=Ol%C3%A1%21%20Vim%20pelo%20site%20da%20Tecnologia%20Produ%C3%A7%C3%B5es."
+            aria-label="E-mail da Tecnologia Produções: tecnologiaoficial771@gmail.com"
+            class="p-5 rounded-2xl bg-blue-700 hover:bg-blue-600 text-white shadow-md transition flex items-center gap-4"
+          >
+            <span class="text-3xl shrink-0" aria-hidden="true">✉️</span>
+            <div><span class="block font-extrabold text-lg">E-mail da Tecnologia Produções</span><span class="text-xs sm:text-sm text-blue-100 break-all">tecnologiaoficial771@gmail.com</span></div>
+          </a>
+
+          <!-- YouTube -->
+          <a
+            href="https://youtube.com/@tecnologiaproducoes"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Canal da Tecnologia Produções no YouTube: https://youtube.com/@tecnologiaproducoes (abre em nova aba)"
+            class="p-5 rounded-2xl bg-red-600 hover:bg-red-500 text-white shadow-md transition flex items-center gap-4"
+          >
+            <span class="text-3xl shrink-0" aria-hidden="true">▶️</span>
+            <div><span class="block font-extrabold text-lg">Canal da Tecnologia Produções no YouTube</span><span class="block text-xs sm:text-sm break-all">https://youtube.com/@tecnologiaproducoes</span></div>
+          </a>
+
+          <!-- Facebook -->
+          <a
+            href="https://www.facebook.com/share/1E8iR1ZYpq/"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Facebook da Tecnologia Produções: https://www.facebook.com/share/1E8iR1ZYpq/ (abre em nova aba)"
+            class="p-5 rounded-2xl bg-blue-700 hover:bg-blue-600 text-white shadow-md transition flex items-center gap-4"
+          >
+            <span class="text-3xl shrink-0" aria-hidden="true">📘</span>
+            <div><span class="block font-extrabold text-lg">Facebook da Tecnologia Produções</span><span class="block text-xs sm:text-sm break-all">https://www.facebook.com/share/1E8iR1ZYpq/</span></div>
+          </a>
+
+          <!-- Instagram -->
+          <a
+            href="https://www.instagram.com/tecnologiaproducoes.oficial"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Instagram da Tecnologia Produções: https://www.instagram.com/tecnologiaproducoes.oficial (abre em nova aba)"
+            class="p-5 rounded-2xl bg-gradient-to-r from-purple-700 via-pink-700 to-orange-700 hover:opacity-90 text-white shadow-md transition flex items-center gap-4"
+          >
+            <span class="text-3xl shrink-0" aria-hidden="true">📸</span>
+            <div><span class="block font-extrabold text-lg">Instagram da Tecnologia Produções</span><span class="block text-xs sm:text-sm break-all">https://www.instagram.com/tecnologiaproducoes.oficial</span></div>
+          </a>
+
+          <!-- TikTok -->
+          <a
+            href="https://www.tiktok.com/@tecnologiaproducoes"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="TikTok da Tecnologia Produções: https://www.tiktok.com/@tecnologiaproducoes (abre em nova aba)"
+            class="p-5 rounded-2xl bg-slate-900 dark:bg-slate-800 hover:bg-slate-700 text-white border border-slate-700 shadow-md transition flex items-center gap-4"
+          >
+            <span class="text-3xl shrink-0" aria-hidden="true">🎵</span>
+            <div><span class="block font-extrabold text-lg">TikTok da Tecnologia Produções</span><span class="block text-xs sm:text-sm break-all">https://www.tiktok.com/@tecnologiaproducoes</span></div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. ÁREA DO VISITANTE / FAVORITOS -->
+    <section id="area-visitante" hidden aria-labelledby="visitante-titulo" class="py-12 sm:py-16 px-4 sm:px-6 border-b border-slate-200 dark:border-slate-800/80">
+      <div class="max-w-4xl mx-auto">
+        <div class="p-6 sm:p-8 rounded-2xl bg-white dark:bg-[#111a2e] border border-slate-200 dark:border-slate-800 shadow-sm">
+          <h2 id="visitante-titulo" class="text-2xl font-extrabold text-slate-900 dark:text-white mb-2">
+            Área do Visitante e Favoritos
+          </h2>
+          <p class="text-sm sm:text-base text-slate-700 dark:text-slate-300 mb-6">
+            Consulte suas publicações favoritas. Este espaço fica disponível depois que você entrar com uma conta Google.
+          </p>
+
+          <!-- Estado legado, mantido vazio; o painel não é mostrado a visitantes. -->
+          <div id="visitor-auth-status" hidden></div>
+
+          <!-- Lista de Favoritos do Visitante Logado -->
+          <div id="visitor-favorites-panel" class="hidden space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-3">
+              <h3 class="text-lg font-bold text-slate-900 dark:text-white">Suas Publicações Favoritas</h3>
+              <button
+                id="btn-visitor-logout"
+                type="button"
+                class="px-4 py-2 rounded-xl bg-slate-200 dark:bg-slate-800 hover:bg-slate-300 dark:hover:bg-slate-700 text-sm font-bold"
+              >
+                Sair da conta
+              </button>
+            </div>
+            <div id="visitor-favorites-list" class="p-4 rounded-xl bg-slate-50 dark:bg-slate-900/60 border border-slate-200 dark:border-slate-800 text-sm text-slate-700 dark:text-slate-300">
+              Você ainda não favoritou nenhuma publicação.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. PAINEL ADMINISTRATIVO -->
+    <section id="painel-admin" hidden aria-labelledby="admin-titulo" class="py-12 sm:py-16 px-4 sm:px-6">
+      <div class="max-w-4xl mx-auto">
+        <div class="p-6 sm:p-8 rounded-2xl bg-white dark:bg-[#111a2e] border-2 border-cyan-500/40 shadow-md">
+          <div class="flex flex-wrap items-center justify-between gap-3 mb-3">
+            <h2 id="admin-titulo" class="text-2xl font-extrabold text-slate-900 dark:text-white">
+              Painel Administrativo
+            </h2>
+            <span class="px-3 py-1 rounded-full text-xs font-bold bg-cyan-100 dark:bg-cyan-950 text-cyan-900 dark:text-cyan-300">
+              Acesso Restrito
+            </span>
+          </div>
+          <p class="text-sm sm:text-base text-slate-700 dark:text-slate-300 mb-6">
+            Área exclusiva para o administrador autorizado editar as informações principais do site e publicar, editar ou excluir conteúdos próprios. Não publique anúncios publicitários.
+          </p>
+
+          <!-- Ferramentas de Edição (Visíveis somente para Admin autorizado) -->
+          <details id="admin-management" class="rounded-xl border border-slate-200 dark:border-slate-700 p-4">
