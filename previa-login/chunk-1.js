@@ -11,7 +11,7 @@
     let currentUser = null;
     let isAdminUser = false;
     let visitorMode = false;
-    const DIRECT_SITE_URL = "https://tecnologiaoficial771-arch.github.io/site-tecnologia-producoes/previa-login/";
+    const DIRECT_SITE_URL = "https://tecnologiaoficial771-arch.github.io/site-tecnologia-producoes/";
     const IS_EMBEDDED = window.self !== window.top;
     let isGoogleAuthenticated = false;
     let interactiveLoginPending = false;
