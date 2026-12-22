@@ -1,0 +1,54 @@
+
+                <input id="news-whatsapp-group-link" type="url" maxlength="256" inputmode="url" autocomplete="url" aria-describedby="news-whatsapp-group-help" placeholder="https://chat.whatsapp.com/…" class="w-full p-3 rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-300 dark:border-slate-700" />
+                <p id="news-whatsapp-group-help" class="mt-1 text-sm text-slate-600 dark:text-slate-400">Aceita somente links HTTPS de convite em chat.whatsapp.com. Quem abrir o link escolhe se deseja entrar no grupo.</p>
+              </div>
+              <div>
+                <label for="news-youtube-video-url" class="block text-sm font-bold mb-1.5">Link do vídeo do YouTube (opcional)</label>
+                <input id="news-youtube-video-url" type="url" maxlength="256" inputmode="url" autocomplete="url" aria-describedby="news-youtube-video-help" placeholder="https://www.youtube.com/watch?v=…" class="w-full p-3 rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-300 dark:border-slate-700" />
+                <p id="news-youtube-video-help" class="mt-1 text-sm text-slate-600 dark:text-slate-400">Aceita links HTTPS de vídeo, youtu.be ou Shorts. O botão público abre o YouTube em uma nova aba; nenhum vídeo externo é incorporado.</p>
+              </div>
+              <div class="flex flex-wrap gap-3">
+                <button type="submit" class="px-6 py-3 rounded-xl bg-emerald-700 hover:bg-emerald-600 text-white font-bold text-sm">
+                  Publicar conteúdo
+                </button>
+                <button type="button" id="btn-cancel-edit-news" class="hidden px-5 py-3 rounded-xl bg-slate-200 dark:bg-slate-800 font-bold text-sm">
+                  Cancelar Edição
+                </button>
+                <button type="button" id="btn-add-approved-video" class="px-5 py-3 rounded-xl bg-red-700 hover:bg-red-600 text-white font-bold text-sm">
+                  Adicionar vídeo aprovado ao Firebase
+                </button>
+              </div>
+              <p class="text-sm text-slate-600 dark:text-slate-400">O vídeo aprovado só será publicado após confirmação do Firebase. A inclusão é única e não cria uma data de exibição.</p>
+            </form>
+            </div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- RODAPÉ -->
+  <footer hidden class="bg-white dark:bg-[#080d1a] border-t border-slate-200 dark:border-slate-800 py-8 px-4 sm:px-6 mt-auto">
+    <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left">
+      <div>
+        <p class="font-extrabold text-slate-900 dark:text-white">Tecnologia Produções</p>
+        <p class="text-sm text-slate-600 dark:text-slate-400">
+          Melgaço, Pará, Brasil • Segunda a sábado, 24h por dia.
+        </p>
+      </div>
+      <div class="flex flex-wrap justify-center gap-4 text-sm font-semibold">
+        <a href="#inicio" class="hover:text-cyan-500">Início</a>
+        <a href="#sobre" class="hover:text-cyan-500">Sobre</a>
+        <a href="#novidades" class="hover:text-cyan-500">Publicações</a>
+        <a href="#contatos" class="hover:text-cyan-500">Contatos</a>
+      </div>
+    </div>
+    <p class="text-center text-xs text-slate-500 dark:text-slate-400 mt-6">
+      © <span id="current-year"></span> Tecnologia Produções. Todos os direitos reservados.
+    </p>
+  </footer>
+
+
+
+  <!-- LÓGICA PRINCIPAL + FIREBASE AUTH & FIRESTORE -->
