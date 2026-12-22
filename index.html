@@ -53,6 +53,7 @@
     html {
       scroll-behavior: smooth;
     }
+    [hidden] { display: none !important; }
     /* Classe utilitária para texto apenas para leitores de tela */
     .sr-only-focusable:not(:focus):not(:focus-within) {
       position: absolute;
@@ -88,8 +89,25 @@
     class="fixed bottom-4 left-4 right-4 sm:left-auto sm:right-6 sm:max-w-md z-50 flex flex-col gap-2 pointer-events-none"
   ></div>
 
+    <section id="site-access" aria-labelledby="site-access-title" class="min-h-screen flex items-center justify-center px-4 sm:px-6 py-10 bg-slate-50 dark:bg-[#0b1120]">
+      <div class="max-w-5xl mx-auto rounded-2xl border border-cyan-300 dark:border-cyan-800 bg-cyan-50 dark:bg-cyan-950/40 p-5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+        <div>
+          <h1 id="site-access-title" class="text-2xl font-extrabold text-slate-900 dark:text-white">Tecnologia Produções</h1>
+          <p id="site-access-status" role="status" aria-live="polite" class="text-sm text-slate-700 dark:text-slate-300 mt-2">Entre com Google para identificar sua conta, ou continue como visitante.</p>
+          <p id="embedded-login-help" hidden class="text-sm text-amber-900 dark:text-amber-200 mt-3">O login Google pode não funcionar dentro do Google Sites. Abra o site direto em uma nova aba e toque em “Entrar com Google” lá.</p>
+        </div>
+        <div class="flex flex-wrap gap-3">
+          <form id="site-login-form">
+            <button id="btn-google-login" type="submit" class="px-5 py-3 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-bold">Entrar com Google</button>
+          </form>
+          <button id="btn-continue-guest" type="button" class="px-5 py-3 rounded-xl bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-600 font-bold">Continuar como visitante</button>
+          <a id="open-direct-site" hidden href="https://tecnologiaoficial771-arch.github.io/site-tecnologia-producoes/" target="_blank" rel="noopener noreferrer" class="px-5 py-3 rounded-xl bg-white dark:bg-slate-800 border border-cyan-500 text-cyan-900 dark:text-cyan-200 font-bold">Abrir site direto para entrar</a>
+        </div>
+      </div>
+    </section>
+
   <!-- CABEÇALHO PRINCIPAL -->
-  <header class="sticky top-0 z-40 bg-white/95 dark:bg-[#0b1120]/95 backdrop-blur border-b border-slate-200 dark:border-slate-800">
+  <header hidden aria-hidden="true" class="sticky top-0 z-40 bg-white/95 dark:bg-[#0b1120]/95 backdrop-blur border-b border-slate-200 dark:border-slate-800">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 py-3 flex items-center justify-between gap-3">
       <!-- Marca / Logo -->
       <a
@@ -120,8 +138,8 @@
         <a href="#sobre" class="px-3 py-2 rounded-lg text-sm font-semibold hover:bg-slate-200 dark:hover:bg-slate-800 transition">Sobre</a>
         <a href="#novidades" class="px-3 py-2 rounded-lg text-sm font-semibold hover:bg-slate-200 dark:hover:bg-slate-800 transition">Publicações</a>
         <a href="#contatos" class="px-3 py-2 rounded-lg text-sm font-semibold hover:bg-slate-200 dark:hover:bg-slate-800 transition">Contatos</a>
-        <a href="#area-visitante" class="px-3 py-2 rounded-lg text-sm font-semibold hover:bg-slate-200 dark:hover:bg-slate-800 transition">Favoritos</a>
-        <a href="#painel-admin" class="px-3 py-2 rounded-lg text-sm font-semibold text-cyan-800 dark:text-cyan-300 bg-cyan-100 dark:bg-cyan-950/60 hover:bg-cyan-200 dark:hover:bg-cyan-900/70 transition">Admin</a>
+        <a id="nav-favorites-desktop" hidden href="#area-visitante" class="px-3 py-2 rounded-lg text-sm font-semibold hover:bg-slate-200 dark:hover:bg-slate-800 transition">Favoritos</a>
+        <a id="nav-admin-desktop" hidden href="#painel-admin" class="px-3 py-2 rounded-lg text-sm font-semibold text-cyan-800 dark:text-cyan-300 bg-cyan-100 dark:bg-cyan-950/60 hover:bg-cyan-200 dark:hover:bg-cyan-900/70 transition">Admin</a>
       </nav>
 
       <!-- Ações do Cabeçalho (Tema + Menu Mobile) -->
@@ -161,14 +179,14 @@
         <li><a href="#sobre" class="mobile-nav-link block w-full p-3 rounded-xl font-semibold hover:bg-slate-100 dark:hover:bg-slate-800">Sobre Nós e Serviços</a></li>
         <li><a href="#novidades" class="mobile-nav-link block w-full p-3 rounded-xl font-semibold hover:bg-slate-100 dark:hover:bg-slate-800">Publicações</a></li>
         <li><a href="#contatos" class="mobile-nav-link block w-full p-3 rounded-xl font-semibold hover:bg-slate-100 dark:hover:bg-slate-800">Contatos e Redes Sociais</a></li>
-        <li><a href="#area-visitante" class="mobile-nav-link block w-full p-3 rounded-xl font-semibold hover:bg-slate-100 dark:hover:bg-slate-800">Área do Visitante e Favoritos</a></li>
-        <li><a href="#painel-admin" class="mobile-nav-link block w-full p-3 rounded-xl font-semibold text-cyan-800 dark:text-cyan-300 bg-cyan-50 dark:bg-cyan-950/60">Painel Administrativo</a></li>
+        <li><a id="nav-favorites-mobile" hidden href="#area-visitante" class="mobile-nav-link block w-full p-3 rounded-xl font-semibold hover:bg-slate-100 dark:hover:bg-slate-800">Favoritos</a></li>
+        <li><a id="nav-admin-mobile" hidden href="#painel-admin" class="mobile-nav-link block w-full p-3 rounded-xl font-semibold text-cyan-800 dark:text-cyan-300 bg-cyan-50 dark:bg-cyan-950/60">Painel Administrativo</a></li>
       </ul>
     </nav>
   </header>
 
   <!-- CONTEÚDO PRINCIPAL -->
-  <main id="conteudo-principal" class="flex-1 w-full">
+  <main id="conteudo-principal" hidden aria-hidden="true" class="flex-1 w-full">
 
     <!-- 1. HERO / APRESENTAÇÃO -->
     <section id="inicio" aria-labelledby="hero-titulo" class="py-12 sm:py-20 px-4 sm:px-6 border-b border-slate-200 dark:border-slate-800/80">
@@ -184,6 +202,7 @@
 
         <h1
           id="hero-titulo"
+          tabindex="-1"
           class="text-3xl sm:text-5xl font-extrabold tracking-tight leading-tight text-slate-900 dark:text-white mb-6"
         >
           Tecnologia Produções
@@ -202,7 +221,7 @@
             href="https://wa.me/559193571065?text=Ol%C3%A1%21%20Vim%20pelo%20site%20da%20Tecnologia%20Produ%C3%A7%C3%B5es."
             target="_blank"
             rel="noopener noreferrer"
-            aria-label="Falar com a Tecnologia Produções no WhatsApp. Abre com a mensagem Olá! Vim pelo site da Tecnologia Produções. preenchida para você decidir se envia."
+            aria-label="Abrir conversa com a Tecnologia Produções no WhatsApp em nova aba"
             class="px-6 py-4 rounded-2xl bg-emerald-700 hover:bg-emerald-600 text-white font-bold text-base shadow-lg transition flex items-center justify-center gap-3"
           >
             <span aria-hidden="true">💬</span>
@@ -325,7 +344,7 @@
             Contatos e Redes Sociais
           </h2>
           <p class="text-slate-700 dark:text-slate-300 max-w-2xl mx-auto">
-            Ao abrir o WhatsApp ou o e-mail, a mensagem <strong>“Olá! Vim pelo site da Tecnologia Produções.”</strong> já vai preenchida. Você decide se deseja enviá-la.
+Use os canais abaixo para falar com a Tecnologia Produções ou acompanhar nossas redes sociais.
           </p>
         </div>
 
@@ -335,20 +354,20 @@
             href="https://wa.me/559193571065?text=Ol%C3%A1%21%20Vim%20pelo%20site%20da%20Tecnologia%20Produ%C3%A7%C3%B5es."
             target="_blank"
             rel="noopener noreferrer"
-            aria-label="Abrir WhatsApp da Tecnologia Produções com a mensagem Olá! Vim pelo site da Tecnologia Produções. preenchida"
+            aria-label="Abrir conversa com a Tecnologia Produções no WhatsApp em nova aba"
             class="p-5 rounded-2xl bg-emerald-700 hover:bg-emerald-600 text-white shadow-md transition flex items-center gap-4"
           >
             <span class="text-3xl shrink-0" aria-hidden="true">💬</span>
             <div>
               <span class="block font-extrabold text-lg">WhatsApp</span>
-              <span class="block text-sm text-emerald-100">Mensagem pré-preenchida</span>
+              <span class="block text-sm text-emerald-100">Abrir conversa</span>
             </div>
           </a>
 
           <!-- E-mail -->
           <a
             href="mailto:tecnologiaoficial771@gmail.com?subject=Contato%20pelo%20site&body=Ol%C3%A1%21%20Vim%20pelo%20site%20da%20Tecnologia%20Produ%C3%A7%C3%B5es."
-            aria-label="Enviar e-mail para tecnologiaoficial771@gmail.com com a mensagem Olá! Vim pelo site da Tecnologia Produções. preenchida"
+            aria-label="Enviar e-mail para tecnologiaoficial771@gmail.com"
             class="p-5 rounded-2xl bg-blue-700 hover:bg-blue-600 text-white shadow-md transition flex items-center gap-4"
           >
             <span class="text-3xl shrink-0" aria-hidden="true">✉️</span>
@@ -422,32 +441,18 @@
     </section>
 
     <!-- 5. ÁREA DO VISITANTE / FAVORITOS -->
-    <section id="area-visitante" aria-labelledby="visitante-titulo" class="py-12 sm:py-16 px-4 sm:px-6 border-b border-slate-200 dark:border-slate-800/80">
+    <section id="area-visitante" hidden aria-labelledby="visitante-titulo" class="py-12 sm:py-16 px-4 sm:px-6 border-b border-slate-200 dark:border-slate-800/80">
       <div class="max-w-4xl mx-auto">
         <div class="p-6 sm:p-8 rounded-2xl bg-white dark:bg-[#111a2e] border border-slate-200 dark:border-slate-800 shadow-sm">
           <h2 id="visitante-titulo" class="text-2xl font-extrabold text-slate-900 dark:text-white mb-2">
             Área do Visitante e Favoritos
           </h2>
           <p class="text-sm sm:text-base text-slate-700 dark:text-slate-300 mb-6">
-            Você pode navegar e consultar o site sem entrar. Se quiser salvar publicações favoritas, pode entrar ou criar uma conta gratuita. Visitantes <strong>não têm permissão</strong> para editar o site nem publicar conteúdo.
+            Consulte suas publicações favoritas. Este espaço fica disponível depois que você entrar com uma conta Google.
           </p>
 
-          <!-- Estado da conta do visitante -->
-          <div id="visitor-auth-status" class="p-4 rounded-xl bg-slate-100 dark:bg-slate-900/70 border border-slate-200 dark:border-slate-700 mb-6 text-sm font-medium">
-            Verificando sessão...
-          </div>
-
-          <!-- Login Google opcional para salvar favoritos; a consulta pública não exige conta. -->
-          <form id="visitor-login-form" class="space-y-4 hidden" aria-label="Entrar com Google para salvar favoritos">
-            <p id="visitor-login-help" class="text-sm text-slate-700 dark:text-slate-300">Para salvar favoritos, escolha uma conta Google. O site não pede e-mail nem senha em formulário próprio; o Google controla as confirmações adicionais que puder exigir.</p>
-            <button
-              type="submit"
-              aria-describedby="visitor-login-help"
-              class="px-5 py-3 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-bold text-sm transition"
-            >
-              Selecionar conta Google para favoritos
-            </button>
-          </form>
+          <!-- Estado legado, mantido vazio; o painel não é mostrado a visitantes. -->
+          <div id="visitor-auth-status" hidden></div>
 
           <!-- Lista de Favoritos do Visitante Logado -->
           <div id="visitor-favorites-panel" class="hidden space-y-4">
@@ -470,7 +475,7 @@
     </section>
 
     <!-- 6. PAINEL ADMINISTRATIVO -->
-    <section id="painel-admin" aria-labelledby="admin-titulo" class="py-12 sm:py-16 px-4 sm:px-6">
+    <section id="painel-admin" hidden aria-labelledby="admin-titulo" class="py-12 sm:py-16 px-4 sm:px-6">
       <div class="max-w-4xl mx-auto">
         <div class="p-6 sm:p-8 rounded-2xl bg-white dark:bg-[#111a2e] border-2 border-cyan-500/40 shadow-md">
           <div class="flex flex-wrap items-center justify-between gap-3 mb-3">
@@ -485,24 +490,10 @@
             Área exclusiva para o administrador autorizado editar as informações principais do site e publicar, editar ou excluir conteúdos próprios. Não publique anúncios publicitários.
           </p>
 
-          <div id="admin-auth-message" class="p-4 rounded-xl bg-amber-50 dark:bg-amber-950/40 border border-amber-300 dark:border-amber-800 text-amber-900 dark:text-amber-200 text-sm font-medium mb-6">
-            Somente a conta Google verificada tecnologiaoficial771@gmail.com pode administrar o site. A navegação pública não exige login.
-          </div>
-
-          <!-- Login do Admin -->
-          <form id="admin-login-form" class="space-y-4 mb-6" aria-label="Acesso do administrador">
-            <p id="admin-login-help" class="text-sm text-slate-700 dark:text-slate-300">Escolha a conta Google autorizada. Este site não pede e-mail nem senha em formulário próprio; o Google controla as confirmações adicionais que puder exigir. A autorização também é aplicada pelas regras do Firestore.</p>
-            <button
-              type="submit"
-              aria-describedby="admin-login-help"
-              class="px-6 py-3 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-bold text-sm transition"
-            >
-              Selecionar conta Google para o Painel Admin
-            </button>
-          </form>
-
           <!-- Ferramentas de Edição (Visíveis somente para Admin autorizado) -->
-          <div id="admin-controls" class="hidden space-y-8">
+          <details id="admin-management" class="rounded-xl border border-slate-200 dark:border-slate-700 p-4">
+            <summary class="cursor-pointer rounded-lg p-3 font-bold text-cyan-900 dark:text-cyan-200 focus-visible:outline">Controles de gestão</summary>
+            <div id="admin-controls" class="space-y-8 pt-4">
             <div class="flex items-center justify-between gap-3 pb-4 border-b border-slate-200 dark:border-slate-800">
               <p class="text-sm font-bold text-emerald-700 dark:text-emerald-400">
                 ✅ Modo Administrador ativo
@@ -602,7 +593,8 @@
               </div>
               <p class="text-sm text-slate-600 dark:text-slate-400">O vídeo aprovado só será publicado após confirmação do Firebase. A inclusão é única e não cria uma data de exibição.</p>
             </form>
-          </div>
+            </div>
+          </details>
         </div>
       </div>
     </section>
@@ -610,7 +602,7 @@
   </main>
 
   <!-- RODAPÉ -->
-  <footer class="bg-white dark:bg-[#080d1a] border-t border-slate-200 dark:border-slate-800 py-8 px-4 sm:px-6 mt-auto">
+  <footer hidden aria-hidden="true" class="bg-white dark:bg-[#080d1a] border-t border-slate-200 dark:border-slate-800 py-8 px-4 sm:px-6 mt-auto">
     <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left">
       <div>
         <p class="font-extrabold text-slate-900 dark:text-white">Tecnologia Produções</p>
@@ -629,6 +621,33 @@
       © <span id="current-year"></span> Tecnologia Produções. Todos os direitos reservados.
     </p>
   </footer>
+
+  <!-- A navegação pública ainda pode ser aberta se o módulo de autenticação não carregar. -->
+  <script>
+    const accessGate = document.getElementById("site-access");
+    const directSiteUrl = "https://tecnologiaoficial771-arch.github.io/site-tecnologia-producoes/";
+    const embeddedPage = window.self !== window.top;
+    if (embeddedPage) {
+      document.getElementById("embedded-login-help").hidden = false;
+      document.getElementById("open-direct-site").hidden = false;
+      document.getElementById("site-login-form")?.addEventListener("submit", (event) => {
+        event.preventDefault();
+        event.stopImmediatePropagation();
+        const opened = window.open(directSiteUrl, "_blank");
+        if (opened) opened.opener = null;
+        document.getElementById("site-access-status").textContent = opened
+          ? "O site direto foi aberto em outra aba. Nela, toque em Entrar com Google."
+          : "A nova aba foi bloqueada. Toque em Abrir site direto para entrar.";
+      });
+    }
+    document.getElementById("btn-continue-guest")?.addEventListener("click", () => {
+      accessGate.hidden = true;
+      for (const region of [document.querySelector("header"), document.getElementById("conteudo-principal"), document.querySelector("footer")]) {
+        region.hidden = false;
+        region.setAttribute("aria-hidden", "false");
+      }
+    });
+  </script>
 
   <!-- LÓGICA PRINCIPAL + FIREBASE AUTH & FIRESTORE -->
   <script>
@@ -672,6 +691,9 @@
     // Estado local da aplicação
     let currentUser = null;
     let isAdminUser = false;
+    let visitorMode = false;
+    const DIRECT_SITE_URL = "https://tecnologiaoficial771-arch.github.io/site-tecnologia-producoes/";
+    const IS_EMBEDDED = window.self !== window.top;
     // Publicações existem somente no Firestore. IDs excluídos ficam ocultos nesta sessão
     // para que snapshots locais atrasados não as mostrem novamente após a confirmação.
     let allNews = [];
@@ -816,15 +838,17 @@
               ${item.data ? `<p class="text-xs text-slate-500 dark:text-slate-400">Publicado em: ${escapeHtml(item.data)}</p>` : ""}
             </div>
             <div class="flex flex-wrap sm:flex-col gap-2 shrink-0">
-              <button
-                type="button"
-                class="btn-toggle-fav px-4 py-2.5 rounded-xl text-sm font-bold border transition ${isFav ? "bg-amber-400 text-slate-950 border-amber-500" : "bg-slate-100 dark:bg-slate-800 text-slate-900 dark:text-white border-slate-300 dark:border-slate-700"}"
-                data-id="${escapeHtml(item.id)}"
-                aria-label="${isFav ? "Remover dos favoritos" : "Salvar nos favoritos"}: ${escapeHtml(item.titulo)}"
-                aria-pressed="${isFav}"
-              >
-                ${isFav ? "★ Favorito" : "☆ Favoritar"}
-              </button>
+              ${isAdminUser ? `
+                <button
+                  type="button"
+                  class="btn-toggle-fav px-4 py-2.5 rounded-xl text-sm font-bold border transition ${isFav ? "bg-amber-400 text-slate-950 border-amber-500" : "bg-slate-100 dark:bg-slate-800 text-slate-900 dark:text-white border-slate-300 dark:border-slate-700"}"
+                  data-id="${escapeHtml(item.id)}"
+                  aria-label="${isFav ? "Remover dos favoritos" : "Salvar nos favoritos"}: ${escapeHtml(item.titulo)}"
+                  aria-pressed="${isFav}"
+                >
+                  ${isFav ? "★ Favorito" : "☆ Favoritar"}
+                </button>
+              ` : ""}
               ${isAdminUser ? `
                 <button type="button" class="btn-edit-news px-4 py-2 rounded-xl text-sm font-bold bg-cyan-100 dark:bg-cyan-950 text-cyan-900 dark:text-cyan-300" data-id="${escapeHtml(item.id)}">
                   Editar
@@ -997,7 +1021,8 @@
       const link = document.createElement("a");
       link.className = `p-5 rounded-2xl ${colorClass} text-white shadow-md transition flex items-center gap-4`;
       link.href = href;
-      link.setAttribute("aria-label", `${title}: ${detail}${opensNewTab ? " (abre em nova aba)" : ""}`);
+      const accessibleTitle = title.toLocaleLowerCase("pt-BR").includes("whatsapp") ? "Abrir conversa no WhatsApp" : `${title}: ${detail}`;
+      link.setAttribute("aria-label", `${accessibleTitle}${opensNewTab ? " (abre em nova aba)" : ""}`);
       if (opensNewTab) {
         link.target = "_blank";
         link.rel = "noopener noreferrer";
@@ -1027,7 +1052,7 @@
         const digits = number.replace(/\D/g, "");
         const isWhatsApp = label.toLocaleLowerCase("pt-BR") === "whatsapp";
         const href = isWhatsApp ? `https://wa.me/${digits}?text=${encodeURIComponent(message)}` : `tel:+${digits}`;
-        const card = makeContactCard(label, number, href, isWhatsApp ? "bg-emerald-700 hover:bg-emerald-600" : "bg-slate-700 hover:bg-slate-600", isWhatsApp);
+        const card = makeContactCard(label, isWhatsApp ? "Abrir conversa" : number, href, isWhatsApp ? "bg-emerald-700 hover:bg-emerald-600" : "bg-slate-700 hover:bg-slate-600", isWhatsApp);
         container.appendChild(card);
       }
       for (const address of contactLines(siteConfig.emailAddressesText)) {
@@ -1118,7 +1143,7 @@
         "auth/invalid-credential": "Não foi possível confirmar as credenciais. Confira o método de acesso e tente novamente.",
         "auth/operation-not-allowed": "Este método de autenticação ainda não está habilitado no projeto Firebase.",
         "auth/unauthorized-domain": "Este domínio não está autorizado para login no Firebase Authentication. O administrador do projeto precisa autorizá-lo.",
-        "auth/popup-blocked": "O navegador bloqueou a janela do Google. Abra o site no Chrome, fora de um navegador interno de outro aplicativo, e toque novamente em Selecionar conta.",
+        "auth/popup-blocked": "O navegador bloqueou a janela do Google. Abra o site no Chrome, fora de um navegador interno de outro aplicativo, e toque novamente em Entrar com Google.",
         "auth/popup-closed-by-user": "A janela de login foi fechada antes de concluir.",
         "auth/cancelled-popup-request": "A solicitação de login foi substituída por outra. Tente novamente.",
         "auth/operation-not-supported-in-this-environment": "Este navegador não conseguiu abrir a autenticação Google. Tente um navegador atualizado.",
@@ -1171,27 +1196,13 @@
         announce("Não foi possível confirmar a conta Google. Tente entrar novamente.", "error");
         return false;
       }
-      announce("Login Google concluído. Seus favoritos estão disponíveis nesta conta.", "success");
       return true;
     }
 
-    async function startGoogleAdminSignIn() {
+    async function startGoogleSignIn() {
       const provider = googleAdminProvider();
-      // GitHub Pages não pode servir/proxyar /__/auth no mesmo domínio. Com authDomain
-      // no firebaseapp.com, o fluxo redirect depende de storage entre origens e falha
-      // em browsers Android com particionamento. Popup é a opção Firebase compatível
-      // para hospedagem externa; é chamado diretamente pelo toque do usuário.
+      // GitHub Pages usa popup após toque explícito; nenhum popup automático ao carregar.
       announce("Abrindo a seleção de conta Google. O Google pode solicitar confirmações adicionais.", "info");
-      const result = await signInWithPopup(auth, provider);
-      await verifyAdminGoogleResult(result.user);
-      return "popup";
-    }
-
-    async function startVisitorGoogleSignIn() {
-      const provider = googleAdminProvider();
-      // Mesmo fluxo popup em Android e desktop: evita a dependência de storage
-      // particionado no authDomain Firebase, sem enfraquecer a validação da conta.
-      announce("Abrindo a seleção de conta Google para salvar favoritos.", "info");
       const result = await signInWithPopup(auth, provider);
       await verifyVisitorGoogleResult(result.user);
       return "popup";
@@ -1204,8 +1215,6 @@
     async function initFirebase() {
       try {
         if (typeof __firebase_config === "undefined") {
-          document.getElementById("visitor-auth-status").textContent =
-            "Modo de demonstração: login e dados na nuvem não estão configurados.";
           newsLoadState = "unavailable";
           renderSiteConfig();
           renderNews();
@@ -1223,7 +1232,7 @@
           let tokenClaims = null;
           if (user && !user.isAnonymous) {
             try {
-              tokenClaims = (await getIdTokenResult(user)).claims;
+              tokenClaims = (await getIdTokenResult(user, true)).claims;
             } catch (err) {
               console.warn("Não foi possível conferir as declarações da sessão:", err);
             }
@@ -1241,8 +1250,6 @@
           userFavorites = new Set();
           updateAuthUI();
           subscribeToData(null);
-          document.getElementById("visitor-auth-status").textContent =
-            "Não foi possível verificar sua sessão. As publicações podem continuar disponíveis; tente recarregar a página.";
         });
 
         // Token opcional: falhar nele não deve impedir o listener nem as leituras públicas.
@@ -1254,42 +1261,54 @@
         }
       } catch (err) {
         console.error("Erro ao inicializar Firebase:", err);
-        document.getElementById("visitor-auth-status").textContent =
-          "Não foi possível conectar aos serviços de conta e publicações. As informações institucionais do site continuam disponíveis.";
         newsLoadState = "unavailable";
         renderSiteConfig();
         renderNews();
       }
     }
 
+    function openDirectSiteForLogin() {
+      const opened = window.open(DIRECT_SITE_URL, "_blank");
+      if (opened) opened.opener = null;
+      const status = document.getElementById("site-access-status");
+      status.textContent = opened
+        ? "O site direto foi aberto em outra aba. Nela, toque em Entrar com Google."
+        : "O navegador bloqueou a nova aba. Use o botão Abrir site direto para entrar.";
+      return Boolean(opened);
+    }
+
     function updateAuthUI() {
       const visitorStatus = document.getElementById("visitor-auth-status");
-      const visitorForm = document.getElementById("visitor-login-form");
+      const visitorSection = document.getElementById("area-visitante");
       const visitorPanel = document.getElementById("visitor-favorites-panel");
+      const accessSection = document.getElementById("site-access");
+      const adminSection = document.getElementById("painel-admin");
+      const siteHeader = document.querySelector("header");
+      const siteMain = document.getElementById("conteudo-principal");
+      const siteFooter = document.querySelector("footer");
+      const authenticated = Boolean(currentUser && !currentUser.isAnonymous);
+      const authorizedOwner = authenticated && isAdminUser;
+      const siteEntered = authenticated || visitorMode;
 
-      const adminMsg = document.getElementById("admin-auth-message");
-      const adminForm = document.getElementById("admin-login-form");
-      const adminControls = document.getElementById("admin-controls");
+      accessSection.hidden = siteEntered;
+      for (const region of [siteHeader, siteMain, siteFooter]) {
+        region.hidden = !siteEntered;
+        region.setAttribute("aria-hidden", String(!siteEntered));
+      }
+      // Accounts other than the owner are public readers only: no favorites or management panels.
+      visitorSection.hidden = !authorizedOwner;
+      adminSection.hidden = !authorizedOwner;
+      visitorPanel.classList.toggle("hidden", !authorizedOwner);
 
-      if (!currentUser || currentUser.isAnonymous) {
-        visitorStatus.textContent = "Você está navegando sem entrar. Se quiser salvar publicações favoritas, entre com uma conta Google.";
-        visitorForm.classList.remove("hidden");
-        visitorPanel.classList.add("hidden");
-      } else {
-        visitorStatus.textContent = `Conectado como: ${currentUser.email} (Visitante — sem permissão de edição)`;
-        visitorForm.classList.add("hidden");
-        visitorPanel.classList.remove("hidden");
+      for (const id of ["nav-favorites-desktop", "nav-favorites-mobile"]) {
+        document.getElementById(id).hidden = !authorizedOwner;
+      }
+      for (const id of ["nav-admin-desktop", "nav-admin-mobile"]) {
+        document.getElementById(id).hidden = !authorizedOwner;
       }
 
-      if (isAdminUser) {
-        adminMsg.classList.add("hidden");
-        adminForm.classList.add("hidden");
-        adminControls.classList.remove("hidden");
-      } else {
-        adminMsg.classList.remove("hidden");
-        adminForm.classList.remove("hidden");
-        adminControls.classList.add("hidden");
-      }
+      // This legacy status lives in a hidden panel; keep it blank so no visitor notice leaks.
+      visitorStatus.textContent = "";
       renderNews();
     }
 
@@ -1344,8 +1363,8 @@
         }
       });
 
-      // Favoritos privados: só para a conta humana ativa.
-      if (user && !user.isAnonymous) {
+      // Favoritos privados: não consultar contas comuns; não há painel de favoritos para visitantes.
+      if (user && !user.isAnonymous && isAdminUser) {
         const uid = user.uid;
         const favCol = collection(db, "artifacts", appId, "users", uid, "favoritos");
         unsubFavs = onSnapshot(favCol, (snap) => {
@@ -1365,7 +1384,7 @@
     async function toggleFavorite(newsId) {
       if (!currentUser || currentUser.isAnonymous) {
         announce("Entre na sua conta de visitante para salvar favoritos.", "info");
-        document.getElementById("area-visitante").scrollIntoView({ behavior: "smooth" });
+        document.getElementById("site-access").scrollIntoView({ behavior: "smooth" });
         return;
       }
       try {
@@ -1383,16 +1402,38 @@
       }
     }
 
-    // A conta é opcional para visitantes; o Google é usado apenas para sincronizar favoritos.
-    document.getElementById("visitor-login-form").addEventListener("submit", async (e) => {
+    // O login só inicia após toque explícito; a mesma entrada funciona para visitante e proprietário.
+    const directSiteLink = document.getElementById("open-direct-site");
+    if (IS_EMBEDDED) {
+      document.getElementById("embedded-login-help").hidden = false;
+      directSiteLink.hidden = false;
+    }
+
+    document.getElementById("site-login-form").addEventListener("submit", async (e) => {
       e.preventDefault();
-      if (!auth) return announce("Autenticação requer configuração do Firebase.", "error");
-      try {
-        await startVisitorGoogleSignIn();
-      } catch (err) {
-        console.error("Falha no login Google de visitante:", err);
-        announce(authErrorMessage(err, "entrar com o Google"), "error");
+      if (IS_EMBEDDED) {
+        // This user click opens a top-level page; do not start OAuth inside an iframe.
+        openDirectSiteForLogin();
+        return;
       }
+      if (!auth) {
+        document.getElementById("site-access-status").textContent = "A conexão de login não foi iniciada. Você pode tentar recarregar ou continuar como visitante.";
+        return announce("Autenticação indisponível neste momento.", "error");
+      }
+      try {
+        await startGoogleSignIn();
+      } catch (err) {
+        console.error("Falha no login Google:", err);
+        const message = authErrorMessage(err, "entrar com o Google");
+        document.getElementById("site-access-status").textContent = message;
+        announce(message, "error");
+      }
+    });
+
+    document.getElementById("btn-continue-guest").addEventListener("click", () => {
+      visitorMode = true;
+      updateAuthUI();
+      document.getElementById("hero-titulo").focus?.();
     });
 
     document.getElementById("btn-visitor-logout").addEventListener("click", async () => {
@@ -1403,20 +1444,6 @@
       } catch (err) {
         console.error("Falha ao sair da conta:", err);
         announce(authErrorMessage(err, "sair da conta"), "error");
-      }
-    });
-
-    // Login do Admin: apenas Google via popup em Android e desktop para evitar o redirect
-    // cross-domain do authDomain Firebase. A permissão efetiva vem do token Google
-    // verificado e também é imposta pelas regras do Firestore.
-    document.getElementById("admin-login-form").addEventListener("submit", async (e) => {
-      e.preventDefault();
-      if (!auth) return announce("Painel admin requer configuração do Firebase.", "error");
-      try {
-        await startGoogleAdminSignIn();
-      } catch (err) {
-        console.error("Falha no login Google do administrador:", err);
-        announce(authErrorMessage(err, "entrar com o Google"), "error");
       }
     });
 
