@@ -2,9 +2,15 @@ import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebas
 import { getAuth, setPersistence, browserLocalPersistence, signInWithCustomToken, GoogleAuthProvider, signInWithPopup, signOut, onAuthStateChanged, getIdTokenResult } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
 import { getFirestore, doc, setDoc, getDoc, getDocs, addDoc, updateDoc, deleteDoc, onSnapshot, collection, runTransaction } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
 try {
+  const assetVersion = new URL(import.meta.url).searchParams.get("v");
+  const assetUrl = name => {
+    const url = new URL(name, import.meta.url);
+    if (assetVersion) url.searchParams.set("v", assetVersion);
+    return url;
+  };
   const shellNames = ["shell-01.html", "shell-02.html", "shell-03.html", "shell-04.html", "shell-05.html"];
   const fragments = await Promise.all(shellNames.map(async name => {
-    const response = await fetch(new URL(name, import.meta.url));
+    const response = await fetch(assetUrl(name));
     if (!response.ok) throw new Error("HTTP " + response.status + " ao carregar " + name);
     return response.text();
   }));
