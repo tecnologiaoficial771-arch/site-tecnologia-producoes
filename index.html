@@ -89,13 +89,13 @@
     class="fixed bottom-4 left-4 right-4 sm:left-auto sm:right-6 sm:max-w-md z-50 flex flex-col gap-2 pointer-events-none"
   ></div>
 
-    <section id="site-access" aria-labelledby="site-access-title" class="min-h-screen flex items-center justify-center px-4 sm:px-6 py-10 bg-slate-50 dark:bg-[#0b1120]">
+    <section id="site-access" hidden aria-labelledby="site-access-title" class="px-4 py-3">
       <div class="max-w-xl mx-auto rounded-2xl border border-cyan-300 dark:border-cyan-800 bg-cyan-50 dark:bg-cyan-950/40 p-5">
-        <h1 id="site-access-title" class="text-2xl font-extrabold text-slate-900 dark:text-white">Tecnologia Produções</h1>
-        <p id="site-access-status" role="status" aria-live="polite" class="text-sm text-slate-700 dark:text-slate-300 mt-2">Para acessar o conteúdo do site, selecione e confirme sua conta Google.</p>
-        <p id="embedded-login-help" hidden class="text-sm text-amber-900 dark:text-amber-200 mt-3">O login Google pode ser bloqueado dentro do Google Sites. Abra este mesmo site diretamente em uma nova aba e entre com Google; o acesso ao conteúdo continuará exigindo login.</p>
+        <h2 id="site-access-title" class="text-xl font-extrabold text-slate-900 dark:text-white">Acesso do administrador</h2>
+        <p id="site-access-status" role="status" aria-live="polite" class="text-sm text-slate-700 dark:text-slate-300 mt-2">Entre com sua conta Google.</p>
+        <p id="embedded-login-help" hidden class="text-sm text-amber-900 dark:text-amber-200 mt-3">O login Google pode ser bloqueado dentro de outro aplicativo. Abra o site diretamente no navegador para entrar como administrador; o conteúdo público continua disponível.</p>
         <div class="flex flex-wrap gap-3 mt-4">
-          <form id="site-login-form"><button id="btn-google-login" type="submit" class="px-5 py-3 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-bold">Selecionar conta Google</button></form>
+          <form id="site-login-form"><button id="btn-google-login" type="submit" class="px-5 py-3 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-bold">Entrar com Google</button></form>
           <a id="open-direct-site" hidden href="https://tecnologiaoficial771-arch.github.io/site-tecnologia-producoes/" target="_blank" rel="noopener noreferrer" class="px-5 py-3 rounded-xl bg-white dark:bg-slate-800 border border-cyan-500 text-cyan-900 dark:text-cyan-200 font-bold">Abrir este site em nova aba</a>
         </div>
       </div>
