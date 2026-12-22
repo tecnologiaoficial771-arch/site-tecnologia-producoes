@@ -1,8 +1,11 @@
 
     async function toggleFavorite(newsId) {
-      if (!currentUser || currentUser.isAnonymous) {
-        announce("Entre na sua conta de visitante para salvar favoritos.", "info");
-        document.getElementById("site-access").scrollIntoView({ behavior: "smooth" });
+      if (!isAdminUser || !currentUser || currentUser.isAnonymous) {
+        announce("Entre com a conta Google autorizada para gerenciar favoritos.", "info");
+        return;
+      }
+      if (!db) {
+        announce("Não foi possível acessar os favoritos porque o Firebase não está conectado.", "error");
         return;
       }
       try {
@@ -20,8 +23,19 @@
       }
     }
 
-    // O login só inicia após toque explícito; a mesma entrada funciona para visitante e proprietário.
+    // Login administrativo sob demanda; o site público não exige conta.
     const directSiteLink = document.getElementById("open-direct-site");
+    function toggleAdminLogin() {
+      if (isAdminUser) return;
+      adminLoginOpen = !adminLoginOpen;
+      document.getElementById("site-access").hidden = !adminLoginOpen;
+      if (adminLoginOpen) {
+        document.getElementById("site-access-status").textContent = "Entre com sua conta Google.";
+        requestAnimationFrame(() => document.getElementById("btn-google-login").focus());
+      }
+    }
+    document.getElementById("btn-open-admin-login-desktop").addEventListener("click", toggleAdminLogin);
+    document.getElementById("btn-open-admin-login-mobile").addEventListener("click", toggleAdminLogin);
     if (IS_EMBEDDED) {
       document.getElementById("embedded-login-help").hidden = false;
       directSiteLink.hidden = false;
@@ -35,13 +49,19 @@
         return;
       }
       if (!auth) {
-        const message = "O serviço de login não foi iniciado. O conteúdo permanece fechado; tente recarregar esta página.";
+        const message = "O serviço de login não foi iniciado. O site público continua disponível; tente recarregar para entrar como administrador.";
+        document.getElementById("site-access-status").textContent = message;
+        return announce(message, "error");
+      }
+      if (!authPersistenceReady) {
+        const message = "Este navegador não conseguiu manter a sessão administrativa. Use um navegador atualizado com armazenamento local habilitado.";
         document.getElementById("site-access-status").textContent = message;
         return announce(message, "error");
       }
       try {
         interactiveLoginPending = true;
-        await startGoogleSignIn();
+        const signInResult = await startGoogleSignIn();
+        if (signInResult !== "popup") interactiveLoginPending = false;
       } catch (err) {
         interactiveLoginPending = false;
         console.error("Falha no login Google:", err);
@@ -67,10 +87,11 @@
     document.getElementById("btn-site-logout").addEventListener("click", async () => {
       if (!auth) return;
       try {
+        adminLoginOpen = true;
         await signOut(auth);
-        document.getElementById("site-access-status").textContent = "Você saiu da sua conta Google. Entre novamente para ver o conteúdo.";
+        document.getElementById("site-access-status").textContent = "Você saiu do modo administrador. O site público continua disponível.";
         requestAnimationFrame(() => document.getElementById("btn-google-login").focus());
-        announce("Você saiu da sua conta Google. O conteúdo do site foi fechado.", "success");
+        announce("Você saiu do modo administrador. O site público continua disponível.", "success");
       } catch (err) {
         console.error("Falha ao sair da conta:", err);
         announce(authErrorMessage(err, "sair da conta"), "error");
@@ -88,15 +109,11 @@
       }
     });
 
-    // Recolher apenas o painel que acabou de ser salvo. Fechar também os detalhes
-    // internos desse formulário evita deixar campos salvos abertos ao reabrir a área.
-    // A ação só é chamada depois da confirmação de sucesso do Firestore.
+    // Recolher o painel salvo somente após confirmação de sucesso do Firestore.
     function closeSavedAdminDetails(form) {
       const section = form.closest("details");
       if (!section) return;
-      section.querySelectorAll("details").forEach(detail => {
-        detail.open = false;
-      });
+      section.querySelectorAll("details").forEach(detail => { detail.open = false; });
       section.open = false;
       const summary = Array.from(section.children).find(child => child.tagName === "SUMMARY");
       if (summary) summary.focus();
