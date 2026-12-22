@@ -46,7 +46,7 @@
         announce("A conta escolhida não está autorizada. Use a conta Google verificada da Tecnologia Produções.", "error");
         return false;
       }
-      announce("Login Google autorizado. As gravações continuam protegidas pelas regras do Firestore.", "success");
+      announce("Login Google autorizado. As alterações do site continuam protegidas pelas regras do Firestore.", "success");
       return true;
     }
 
@@ -62,15 +62,17 @@
     async function startGoogleSignIn() {
       const provider = googleAdminProvider();
       // GitHub Pages usa popup após toque explícito; nenhum popup automático ao carregar.
-      announce("Abrindo a seleção de conta Google. O Google pode solicitar confirmações adicionais.", "info");
+      announce("Selecione a conta Google autorizada da Tecnologia Produções.", "info");
       const result = await signInWithPopup(auth, provider);
-      await verifyVisitorGoogleResult(result.user);
-      return "popup";
+      const authorized = await verifyAdminGoogleResult(result.user);
+      return authorized ? "popup" : "unauthorized";
     }
 
     // Inicialização Firebase
     let db = null;
     let auth = null;
+    let authStateResolved = false;
+    let authPersistenceReady = false;
 
     async function initFirebase() {
       try {
@@ -85,6 +87,13 @@
         const app = initializeApp(firebaseConfig);
         auth = getAuth(app);
         db = getFirestore(app);
+        try {
+          await setPersistence(auth, browserLocalPersistence);
+          authPersistenceReady = true;
+        } catch (persistenceError) {
+          // A página pública continua aberta; o login administrativo exige persistência local.
+          console.warn("Não foi possível ativar a persistência local do login:", persistenceError);
+        }
 
         // Leituras públicas e observação da sessão não dependem de login anônimo.
         onAuthStateChanged(auth, async (user) => {
@@ -104,10 +113,10 @@
           isAdminUser = isGoogleAuthenticated && isAuthorizedGoogleAdmin(user, tokenClaims);
           userFavorites = new Set();
           updateAuthUI();
-          if (interactiveLoginPending && isGoogleAuthenticated) {
+          if (interactiveLoginPending && isAdminUser) {
             interactiveLoginPending = false;
             document.getElementById("hero-titulo").focus();
-            announce("Login Google confirmado. Você já pode consultar o conteúdo do site.", "success");
+            announce("Login administrativo Google confirmado.", "success");
           }
           subscribeToData(user);
         }, (err) => {
@@ -140,7 +149,7 @@
       if (opened) opened.opener = null;
       const status = document.getElementById("site-access-status");
       status.textContent = opened
-        ? "O site direto foi aberto em outra aba. Nela, toque em Entrar com Google."
+        ? "O site direto foi aberto em outra aba. Nela, toque em Entrar como administrador."
         : "O navegador bloqueou a nova aba. Use o botão Abrir este site em nova aba para entrar.";
       return Boolean(opened);
     }
@@ -154,15 +163,15 @@
       const siteHeader = document.querySelector("header");
       const siteMain = document.getElementById("conteudo-principal");
       const siteFooter = document.querySelector("footer");
-      const authenticated = isGoogleAuthenticated && Boolean(currentUser && !currentUser.isAnonymous);
-      // O acesso a controles aparece automaticamente apenas para a identidade Google verificada do proprietário.
-      const authorizedOwner = authenticated && isAdminUser;
-      const siteEntered = authenticated;
-      document.getElementById("btn-site-logout").hidden = !siteEntered;
-      accessSection.hidden = siteEntered;
+      // O site público não depende de autenticação. Só os controles do proprietário dependem dela.
+      const authorizedOwner = isAdminUser && isGoogleAuthenticated && Boolean(currentUser && !currentUser.isAnonymous);
+      document.getElementById("btn-site-logout").hidden = !authorizedOwner;
+      document.getElementById("btn-open-admin-login-desktop").hidden = authorizedOwner;
+      document.getElementById("btn-open-admin-login-mobile").hidden = authorizedOwner;
+      accessSection.hidden = authorizedOwner || !adminLoginOpen;
       for (const region of [siteHeader, siteMain, siteFooter]) {
-        region.hidden = !siteEntered;
-        region.setAttribute("aria-hidden", String(!siteEntered));
+        region.hidden = false;
+        region.setAttribute("aria-hidden", "false");
       }
       // Accounts other than the owner are public readers only: no favorites or management panels.
       visitorSection.hidden = !authorizedOwner;
