@@ -26,7 +26,7 @@
     let userFavorites = new Set();
     let siteConfig = {
       titulo: "Tecnologia Produções",
-      descricao: "Desenvolvemos aplicativos e criamos vídeos, tutoriais e conteúdos para internet e rádio, com foco em acessibilidade e inclusão de pessoas com deficiência visual.",
+      descricao: "Desenvolvemos aplicativos e criamos vídeos, tutoriais e conteúdos para internet, com foco em acessibilidade e inclusão de pessoas com deficiência visual.",
       horario: "Segunda a sábado, 24 horas por dia. Aos domingos, estamos fechados.",
       status: "Acessibilidade e Inclusão Digital em Melgaço - PA",
       socialLinksText: "YouTube | https://youtube.com/@tecnologiaproducoes\nFacebook | https://www.facebook.com/share/1E8iR1ZYpq/\nInstagram | https://www.instagram.com/tecnologiaproducoes.oficial\nTikTok | https://www.tiktok.com/@tecnologiaproducoes",
