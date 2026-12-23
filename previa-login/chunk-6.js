@@ -176,3 +176,26 @@
         announce(firestoreErrorMessage(err, "salvar contatos e redes sociais"), "error");
       }
     });
+
+    document.getElementById("admin-app-links-form").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const form = e.currentTarget;
+      if (!isAdminUser || !db) return announce("Apenas o administrador autorizado pode publicar links de aplicativos.", "error");
+      const appLinksText = document.getElementById("cfg-app-links").value.trim();
+      const validationError = validateAppLinksText(appLinksText);
+      if (validationError) {
+        announce(validationError, "error");
+        document.getElementById("cfg-app-links").focus();
+        return;
+      }
+      try {
+        await setDoc(doc(db, "artifacts", appId, "public", "data", "config", "site"), { appLinksText }, { merge: true });
+        siteConfig = { ...siteConfig, appLinksText };
+        renderApplicationLinks();
+        announce("Links dos aplicativos atualizados.", "success");
+        closeSavedAdminDetails(form);
+      } catch (err) {
+        console.error("Falha ao salvar links de aplicativos:", err);
+        announce(firestoreErrorMessage(err, "salvar os links de aplicativos"), "error");
+      }
+    });
