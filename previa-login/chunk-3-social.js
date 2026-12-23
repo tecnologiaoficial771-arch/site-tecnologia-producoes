@@ -71,3 +71,66 @@
       };
     }
 
+    // Links HTTPS de aplicativos: sem upload, sem esquema executável e sem HTML vindo do dado.
+    function validateAppLinkUrl(value) {
+      const raw = String(value ?? "").trim();
+      if (!raw || raw.length > 2048 || /\s/.test(raw) || raw.includes(String.fromCharCode(92)) || raw.includes(String.fromCharCode(127))) return null;
+      let url;
+      try { url = new URL(raw); } catch { return null; }
+      const authority = raw.split("/")[2] || "";
+      if (url.protocol !== "https:" || url.username || url.password || url.port || url.hash || !url.hostname
+        || authority.toLowerCase() !== url.hostname.toLowerCase()) return null;
+      return url.href;
+    }
+
+    function validateAppLinksText(value) {
+      const text = String(value || "");
+      const lines = text.split(/\r?\n/).map(line => line.trim()).filter(Boolean);
+      if (utf8ByteLength(text) > 12000 || lines.length > 20) return "Use até 20 aplicativos e 12.000 bytes no total.";
+      for (const line of lines) {
+        const divider = line.indexOf("|");
+        const name = divider < 0 ? "" : line.slice(0, divider).trim();
+        const rawUrl = divider < 0 ? "" : line.slice(divider + 1).trim();
+        if (!name || name.length > 100 || !validateAppLinkUrl(rawUrl)) return "Cada linha deve estar no formato nome do aplicativo | link HTTPS válido.";
+      }
+      return "";
+    }
+
+    function renderApplicationLinks() {
+      const list = document.getElementById("app-links-list");
+      if (!list) return;
+      list.replaceChildren();
+      const lines = String(siteConfig.appLinksText || "").split(/\r?\n/).map(line => line.trim()).filter(Boolean).slice(0, 20);
+      const apps = [];
+      for (const line of lines) {
+        const divider = line.indexOf("|");
+        const name = divider < 0 ? "" : line.slice(0, divider).trim();
+        const url = validateAppLinkUrl(divider < 0 ? "" : line.slice(divider + 1).trim());
+        if (name && name.length <= 100 && url) apps.push({ name, url });
+      }
+      if (!apps.length) {
+        const empty = document.createElement("p");
+        empty.className = "p-5 rounded-xl bg-white dark:bg-[#111a2e] border border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300";
+        empty.textContent = "Nenhum aplicativo está disponível por link no momento.";
+        list.appendChild(empty);
+        return;
+      }
+      for (const app of apps) {
+        const card = document.createElement("article");
+        card.className = "p-5 rounded-2xl bg-white dark:bg-[#111a2e] border border-slate-200 dark:border-slate-800 shadow-sm";
+        const heading = document.createElement("h3");
+        heading.className = "text-lg font-bold text-slate-900 dark:text-white mb-3";
+        heading.textContent = app.name;
+        const link = document.createElement("a");
+        link.href = app.url;
+        link.target = "_blank";
+        link.rel = "noopener noreferrer";
+        link.className = "inline-flex rounded-xl bg-cyan-700 hover:bg-cyan-600 text-white px-4 py-3 font-bold";
+        const isApk = new URL(app.url).pathname.toLowerCase().endsWith(".apk");
+        link.textContent = isApk ? "Baixar APK: " + app.name : "Abrir link do aplicativo: " + app.name;
+        link.setAttribute("aria-label", (isApk ? "Baixar o APK de " : "Abrir o link do aplicativo ") + app.name + " em nova aba");
+        card.append(heading, link);
+        list.appendChild(card);
+      }
+    }
+
