@@ -32,7 +32,8 @@
       socialLinksText: "YouTube | https://youtube.com/@tecnologiaproducoes\nFacebook | https://www.facebook.com/share/1E8iR1ZYpq/\nInstagram | https://www.instagram.com/tecnologiaproducoes.oficial\nTikTok | https://www.tiktok.com/@tecnologiaproducoes",
       phoneNumbersText: "WhatsApp | +55 91 9357-1065",
       emailAddressesText: "tecnologiaoficial771@gmail.com",
-      managedLinksText: ""
+      managedLinksText: "",
+      appLinksText: ""
     };
 
     // Utilitário de notificação acessível (Toast + TalkBack aria-live)
@@ -104,6 +105,11 @@
         document.getElementById("cfg-email-addresses").value = siteConfig.emailAddressesText || "";
         document.getElementById("cfg-managed-links").value = siteConfig.managedLinksText || "";
       }
+      const appsForm = document.getElementById("admin-app-links-form");
+      if (appsForm && !appsForm.contains(document.activeElement)) {
+        document.getElementById("cfg-app-links").value = siteConfig.appLinksText || "";
+      }
+      renderApplicationLinks();
     }
 
     function emptyNewsStateMarkup(state) {
